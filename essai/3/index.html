@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=6">
+<link rel="stylesheet" href="../commun.css?v=7">
 <style>
 .histoire{background:var(--marine);color:#fff;min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:18px 20px 22px;position:relative;overflow:hidden}
 .perles{position:relative;display:flex;justify-content:space-between;align-items:center;height:20px;margin-bottom:8px}
@@ -37,7 +37,7 @@
 </div><div class="bas"><button class="avant" type="button" aria-label="Écran précédent" hidden>‹</button><button class="btn" type="button" data-suivant></button></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=6"></script>
+<script src="../commun.js?v=7"></script>
 <script>
 const E=$$('.ecrans>div'),P=$$('.perles span'),B=$('[data-suivant]'),A=$('.avant'),T=['Une minute pour changer ça','Et la facture ?','Et les urgences ?','Combien ça coûte ?','Réserver ma place'];let i=0;
 const va=n=>{i=Math.max(0,Math.min(4,n));E.forEach((x,k)=>{x.classList.toggle('actif',k===i);x.classList.toggle('passe',k<i);x.inert=k!==i});P.forEach((x,k)=>{x.classList.toggle('ok',k<=i);x.classList.toggle('la',k===i)});$('.perles i').style.width=i*25+'%';B.textContent=T[i];A.hidden=!i};

@@ -27,7 +27,10 @@ function eclat(e,ms=1300){if(!e||calme)return bouge();const l=[e,...e.querySelec
 
 /* ---- Annuaire des entreprises (État), 74, 73 et 01 ---- */
 async function annuaire(q,n=4){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch('https://recherche-entreprises.api.gouv.fr/search?'+new URLSearchParams({q,departement:'74,73,01',etat_administratif:'A',page:'1',per_page:String(n)}),{signal:c.signal});clearTimeout(t);if(!r.ok)return[];
- return((await r.json()).results||[]).map(x=>({nom:joli(x.nom_complet||x.nom_raison_sociale),ville:joli(x.siege?.libelle_commune),metier:NAF[x.activite_principale]||'',lat:x.siege?.latitude,lng:x.siege?.longitude})).filter(x=>x.nom&&!/non.?diffusible|^\[/i.test(x.nom))}catch{return[]}}
+ return((await r.json()).results||[]).map(x=>{const e=lieu(x);return{nom:nomCourt(x),ville:joli(e.libelle_commune),metier:NAF[x.activite_principale]||'',lat:e.latitude,lng:e.longitude}}).filter(x=>x.nom&&!/non.?diffusible|^\[/i.test(x.nom))}catch{return[]}}
+// « NOM (ENSEIGNE) » : un seul nom sur le calendrier ; le lieu est celui de l'établissement d'ici quand le siège est ailleurs
+function nomCourt(x){const t=String(x.nom_complet||x.nom_raison_sociale||''),k=t.match(/^(.*?)\s*\((.+)\)\s*$/);if(!k)return joli(t);const n=v=>v.toLowerCase().replace(/[^a-z0-9]/g,''),[,a,b]=k;return joli(String(x.nature_juridique)==='1000'&&n(a)!==n(b)&&b.trim().includes(' ')?b.split(/[,;]/)[0].trim():a)}
+const lieu=x=>{const ici=e=>/^(74|73|01)/.test(e?.code_postal||e?.commune||'');return ici(x.siege)?x.siege:(x.matching_etablissements||[]).find(ici)||x.siege||{}};
 const listeEnt=(l,tape)=>(l.length?'<p style="font-weight:600">Laquelle est la vôtre ?</p>':'<p>Pas trouvée dans l’annuaire des entreprises.</p>')+l.map((x,k)=>`<button type="button" data-k="${k}"><b>${propre(x.nom)}</b><span>${propre([METIERS[x.metier],x.ville].filter(Boolean).join(', '))}</span></button>`).join('')+`<button type="button" data-main><b>${propre(tape)}</b><span>Continuer avec ce nom</span></button>`;
 
 /* ---- Réservation ---- */

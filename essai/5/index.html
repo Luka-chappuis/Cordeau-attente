@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=6">
+<link rel="stylesheet" href="../commun.css?v=7">
 <style>
 .intro{padding-top:20px;display:grid;gap:12px}
 .scene{position:relative;height:484px;max-width:560px;margin:10px auto 0;touch-action:pan-y}
@@ -29,7 +29,7 @@
 <div class="fin5"><a class="btn" href="#place">Réserver ma place</a></div></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=6"></script>
+<script src="../commun.js?v=7"></script>
 <script>
 const N=[['Rappeler Mme Morel !!','Mme Morel a pris rendez-vous',-9,12,40],['23 h, encore une urgence','SOS coupé ce soir',8,34,-30],['Devis salle de bain ???','Devis salle de bain signé',-6,-14,96],['Jeudi… 14 h ou 15 h ?','Jeudi à 14 h, confirmé',13,26,-74],['Dupont n’a pas payé','Facture Dupont payée',-9,-40,26],['Facture électronique ???','Factures : en règle',7,18,-60]];
 const S=$('.scene'),K=$('.poignee'),Z=$('.notes');Z.innerHTML=N.map(n=>`<div class="n5"><span class="av">${n[0]}</span><span class="ap">${n[1]}</span></div>`).join('');
