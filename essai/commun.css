@@ -23,7 +23,7 @@ a{color:var(--marine);text-underline-offset:3px}
 .trait-corde{height:5px;border-radius:3px;background:var(--corde)}
 /* bandeau d'essai */
 .essai{background:#fff;border-bottom:1px solid var(--trait);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;padding:2px 8px;font-size:15px;color:var(--doux)}
-.essai nav{display:flex}.essai nav a{width:40px;height:44px;display:grid;place-items:center;font-weight:600;text-decoration:none}
+.essai nav{display:flex}.essai nav a{width:38px;height:44px;display:grid;place-items:center;font-weight:600;text-decoration:none}
 .essai nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:6px}
 /* offre */
 .offre{background:var(--marine);color:#fff;border-radius:26px;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
@@ -50,10 +50,13 @@ a{color:var(--marine);text-underline-offset:3px}
 .carte img{position:absolute;right:6px;bottom:44px;height:224px;width:auto}.carte .trait-corde{position:absolute;left:0;right:0;bottom:0;height:9px;border-radius:0}
 .suite{display:flex;flex-direction:column;gap:16px;border-left:5px solid var(--orange);padding-left:18px}.suite b{font:600 19px/1.25 var(--titre);display:block}.suite span{color:var(--doux)}
 .note{background:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
-/* démonstrations */
-.voir{display:grid;gap:26px}.voir-tete{display:flex;flex-direction:column;gap:6px}
-.film{background:none;border:0;padding:0;text-align:left;width:100%}
-.film video{width:100%;aspect-ratio:16/9;border-radius:18px;background:var(--marine)}
+/* vidéos et explications */
+.voir{display:grid;gap:56px}.duo{display:grid;gap:24px}.dit{display:grid;gap:18px;align-content:center}
+.film{position:relative;max-width:350px;width:100%;margin:0 auto}.film video{width:100%;aspect-ratio:9/16;border-radius:26px;background:var(--marine);object-fit:cover;cursor:pointer}
+.pause{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:rgba(20,39,60,.82);color:#fff;font-weight:600;font-size:16px}
+.trajet{position:relative;display:grid;gap:24px;padding-left:58px}.trajet:before{content:"";position:absolute;left:16px;top:16px;bottom:30px;width:7px;border-radius:4px;background:var(--corde-v)}
+.trajet li{position:relative}.trajet li:before{content:"";position:absolute;left:-58px;top:-2px;width:29px;height:29px;border-radius:50%;background:#C9C0AF;border:5px solid var(--fond,var(--creme));transition:.35s cubic-bezier(.2,1.7,.4,1);transform:scale(.8)}.trajet li.ok:before{background:var(--noeud,var(--marine));transform:scale(1.15)}
+.trajet b{display:block;font:600 20px/1.2 var(--titre)}.trajet li{opacity:.45;transition:opacity .4s}.trajet li.ok{opacity:1}
 .demo{display:grid;gap:18px;justify-items:center}
 .demo-choix{display:grid;gap:10px;width:100%}
 .demo-choix button{min-height:58px;background:#fff;border:2px solid var(--trait);border-radius:16px;font:600 19px/1.2 var(--titre);text-align:left;padding:10px 18px}
@@ -75,8 +78,9 @@ footer{background:var(--sable);margin-top:64px}footer .bloc{display:flex;flex-di
 @media(min-width:860px){
  .deux{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
  .offre{padding:40px}.cadre{background:#fff;border-radius:26px;padding:36px}
- .voir{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}.voir-tete{grid-column:1/-1}
+ .voir{gap:90px}.duo{grid-template-columns:350px 1fr;gap:90px;align-items:center}.duo:nth-child(even) .film{order:2}.duo:nth-child(even){grid-template-columns:1fr 350px}
  .demo{grid-template-columns:1fr 300px;align-items:center;justify-items:stretch}.demo .legende{grid-column:1;text-align:left}.demo .tel{grid-column:2;grid-row:1/3}
  footer .bloc{flex-direction:row;justify-content:space-between;align-items:center}
 }
+@media(max-width:440px){.essai span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css">
+<link rel="stylesheet" href="../commun.css?v=2">
 <style>
 .intro{padding-top:20px;display:grid;gap:12px}
 .scene{position:relative;height:484px;max-width:560px;margin:10px auto 0;touch-action:pan-y}
@@ -24,14 +24,14 @@
 </head>
 <body data-page="5">
 <header class="bloc tete"><span data-logo></span><a class="lien" href="#place">Réserver</a></header>
-<section class="bloc haut5"><div><div class="intro"><h1>Tirez la corde. Tout se range.</h1><p class="large doux">Cordeau range vos journées d’artisan : les clients prennent rendez-vous, les devis et les factures suivent.</p></div></div>
+<section class="bloc haut5"><div><div class="intro"><h1>Tirez la corde. Tout se range.</h1><p class="large doux">Cordeau range vos journées d’artisan : les rendez-vous, les urgences quand vous voulez, et la facture électronique déjà en règle.</p></div></div>
 <div><div class="scene"><svg aria-hidden="true"><path id="fil5" fill="none" stroke="#F07918" stroke-width="8" stroke-linecap="round"/><path id="fil5b" fill="none" stroke="#F9BC8A" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/></svg><div class="notes"></div><button class="poignee bouge" type="button" role="slider" aria-label="Tirer la corde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">Tirez</button></div>
 <div class="fin5"><a class="btn" href="#place">Réserver ma place</a></div></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js"></script>
+<script src="../commun.js?v=2"></script>
 <script>
-const N=[['Rappeler Mme Morel !!','Mme Morel a pris rendez-vous',-9,12,40],['12 appels manqués','3 demandes, classées',8,34,-30],['Devis salle de bain ???','Devis salle de bain signé',-6,-14,96],['Jeudi… 14 h ou 15 h ?','Jeudi à 14 h, confirmé',13,26,-74],['Dupont n’a pas payé','Facture Dupont payée',-9,-40,26],['Papiers du comptable','Comptable : c’est envoyé',7,18,-60]];
+const N=[['Rappeler Mme Morel !!','Mme Morel a pris rendez-vous',-9,12,40],['23 h, encore une urgence','SOS coupé ce soir',8,34,-30],['Devis salle de bain ???','Devis salle de bain signé',-6,-14,96],['Jeudi… 14 h ou 15 h ?','Jeudi à 14 h, confirmé',13,26,-74],['Dupont n’a pas payé','Facture Dupont payée',-9,-40,26],['Facture électronique ???','Factures : en règle',7,18,-60]];
 const S=$('.scene'),K=$('.poignee'),Z=$('.notes');Z.innerHTML=N.map(n=>`<div class="n5"><span class="av">${n[0]}</span><span class="ap">${n[1]}</span></div>`).join('');
 const G=$$('.n5');let p=0,tire=null,anim;const haut=56,bas5=440;
 function pose(v){p=Math.max(0,Math.min(1,v));const X=34,y=haut+(bas5-haut)*p,m=1-p,b=m*150;

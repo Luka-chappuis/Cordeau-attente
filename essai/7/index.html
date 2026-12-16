@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre téléphone sonne · Cordeau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6ED">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun.css?v=2">
+<style>
+.s7{min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:14px 20px 26px;transition:background .45s,color .45s;--f7:var(--rouge);background:var(--f7);color:#fff}
+.s7.nuit{--f7:var(--marine)}.s7.jour{--f7:var(--creme);color:var(--marine)}.s7 .tete .lien{color:inherit}
+.z7{flex:1;display:flex;flex-direction:column;gap:18px;max-width:560px;width:100%;margin:0 auto;animation:entre .35s ease-out}
+.z7 .pousse{margin-top:auto;display:grid;gap:12px;padding-top:14px}.z7 h1,.z7 h2{font-size:clamp(38px,10.6vw,64px)}
+.s7 .blanc{background:#fff;color:var(--marine)}.s7 .creux{background:none;border:2px solid currentColor;color:inherit}
+.sonne{position:relative;width:132px;height:132px;margin:14px auto 4px;display:grid;place-items:center}.sonne svg{width:74px;height:74px;animation:secoue 1.1s infinite}.sonne:before,.sonne:after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #fff;animation:onde 1.8s infinite}.sonne:after{animation-delay:.9s}
+@keyframes secoue{0%,55%,100%{transform:none}8%,24%,40%{transform:rotate(-16deg)}16%,32%,48%{transform:rotate(16deg)}}@keyframes onde{from{transform:scale(.6);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.qui{display:flex;justify-content:center;gap:4px}.qui button{width:64px;height:78px;border:3px solid transparent;border-radius:16px;background:none;display:grid;place-items:center;padding:0}.qui img{height:64px;width:auto}.qui button[aria-pressed=true]{background:rgba(255,255,255,.22);border-color:#fff}
+.bul{background:#fff;color:var(--marine);border-radius:22px 22px 22px 6px;padding:18px 20px;font:600 24px/1.25 var(--titre)}
+.somme{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:22px;padding:14px}.somme button{width:64px;height:64px;border-radius:18px;border:2px solid #C9BDA8;background:none;font:700 32px/1 var(--titre)}.somme b{font:800 54px/1 var(--titre);letter-spacing:-.04em;white-space:nowrap}
+.z7 .trajet{--fond:var(--marine);--noeud:var(--orange);margin-top:10px}
+.bilan{display:grid;gap:0}.bilan div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-top:2px solid #E3D8C4;font-size:19px}.bilan b{font:700 25px/1.1 var(--titre);text-align:right}
+</style>
+</head>
+<body data-page="7">
+<section class="s7"><div class="tete" style="max-width:1120px;width:100%;margin:0 auto"><span data-logo></span><a class="lien" href="#place">Réserver</a></div><div aria-live="polite" id="jeu" style="flex:1;display:flex"></div></section>
+<section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
+<section class="bloc" style="padding-top:64px"><div data-voir></div></section>
+<script src="../commun.js?v=2"></script>
+<script>
+const U={plombier:['Fuite d’eau','J’ai de l’eau partout sous l’évier. Vous pouvez venir ?','Réparation de la fuite'],electricien:['Plus de courant','Tout a sauté, on est dans le noir. Vous pouvez venir ?','Remise en service'],serrurier:['Porte claquée','Je suis dehors, mes clés sont dedans. Vous pouvez venir ?','Ouverture de porte'],nuisibles:['Nid de guêpes','Il y a des guêpes dans la chambre du petit. Vous pouvez venir ?','Traitement du nid']};
+const S7=$('.s7'),Z=$('#jeu');let m='plombier',eur=120,joue=0;
+const scene=(fond,h)=>{S7.className='s7 '+fond;Z.innerHTML=`<div class="z7">${h}</div>`;if(joue&&scrollY>80)S7.scrollIntoView({behavior:calme?'auto':'smooth'});$$('[data-va]',Z).forEach(b=>b.onclick=()=>{joue=1;E7[b.dataset.va]()})};
+const E7={
+ sonne(){scene('',`<div style="display:grid;gap:8px"><h1>Votre téléphone sonne.</h1><p class="large">C’est le SOS de Cordeau : une urgence, tout près. Vous faites quoi ?</p></div><div class="sonne" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></div><div style="text-align:center"><h3 style="font-size:30px">${U[m][0]}, Sevrier</h3><p class="large">à 6 km de vous</p></div><div class="qui" role="group" aria-label="Votre métier">${Object.keys(U).map(k=>`<button type="button" data-k="${k}" aria-label="${METIERS[k]}" aria-pressed="${k===m}"><img src="../img/${k}.webp?v=2" alt=""></button>`).join('')}</div><div class="pousse"><button class="btn blanc" data-va="parle">Décrocher</button><button class="btn creux" data-va="non">Pas ce soir</button></div>`);$$('.qui button',Z).forEach(b=>b.onclick=()=>{m=b.dataset.k;$('[data-resa]').resa.metier(m);E7.sonne()})},
+ parle(){navigator.vibrate?.(60);scene('nuit',`<h2>C’est le client, en direct.</h2><div class="bul">« ${U[m][1]} »</div><p class="large">Il a vu que vous étiez libre, à 6 km, et votre forfait. Il a choisi de vous appeler. Pas de standard entre vous, et Cordeau ne prend rien.</p><div class="pousse"><button class="btn" data-va="route">J’y vais</button><button class="btn creux" data-va="non">Je ne peux pas</button></div>`)},
+ route(){scene('nuit',`<h2>Vous êtes sorti du SOS.</h2><p class="large">Tant que vous travaillez, votre numéro n’apparaît plus. Personne d’autre ne vous appelle pour une urgence.</p><img src="../img/${m}.webp?v=2" alt="" style="height:min(270px,32svh);width:auto;margin:auto"><div class="pousse"><button class="btn" data-va="prix">C’est réparé</button></div>`)},
+ prix(){scene('jour',`<h2>Combien ?</h2><p class="large doux">Votre forfait était affiché avant l’appel : le client sait à quoi s’attendre.</p><div class="somme"><button type="button" data-e="-10" aria-label="Dix euros de moins">−</button><b id="eur"></b><button type="button" data-e="10" aria-label="Dix euros de plus">+</button></div><p class="large">${U[m][2]}</p><div class="pousse"><button class="btn" data-va="part">Envoyer la facture</button></div>`);const d=()=>$('#eur').textContent=eur+' €';d();$$('[data-e]',Z).forEach(b=>b.onclick=()=>{eur=Math.max(50,Math.min(400,eur+ +b.dataset.e));d()})},
+ part(){scene('nuit',`<h2>Elle est partie. En électronique.</h2>${trajet()}<p class="large">Le 1er septembre 2027, ce sera obligatoire pour les artisans. Vous venez de le faire.</p><div class="pousse"><button class="btn" data-va="fin">Et au total ?</button></div>`);lance(Z)},
+ fin(){scene('jour',`<h2>Une urgence, sans paperasse.</h2><div class="bilan"><div><span>Pour vous</span><b>${eur} €</b></div><div><span>Commission Cordeau</span><b>0 €</b></div><div><span>La facture</span><b>en règle</b></div><div><span>Le prochain appel</span><b>quand vous voulez</b></div></div><p class="doux">Le montant est un exemple. Vous fixez votre forfait.</p><div class="pousse"><a class="btn" href="#place">Réserver ma place</a><button class="btn creux" data-va="sonne">Rejouer</button></div>`)},
+ non(){scene('jour',`<h2>Très bien. On vous laisse tranquille.</h2><img src="../img/hamac.webp?v=2" alt="" style="width:min(330px,86%);margin:auto"><p class="large">Vous entrez dans le SOS quand vous voulez : deux heures, jusqu’à 22 h, ou vos horaires. Le reste du temps, aucun appel d’urgence.</p><div class="pousse"><button class="btn" data-va="parle">Finalement, je décroche</button><a class="btn creux" href="#place">Réserver ma place</a></div>`)}};
+E7.sonne();
+</script>
+</body>
+</html>

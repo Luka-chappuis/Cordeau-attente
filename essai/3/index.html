@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css">
+<link rel="stylesheet" href="../commun.css?v=2">
 <style>
 .histoire{background:var(--marine);color:#fff;min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:18px 20px 22px;position:relative;overflow:hidden}
 .perles{position:relative;display:flex;justify-content:space-between;align-items:center;height:20px;margin-bottom:8px}
@@ -29,17 +29,17 @@
 <body data-page="3">
 <section class="histoire" aria-label="Cordeau en une minute"><div class="perles"><i></i><span></span><span></span><span></span><span></span><span></span></div><div class="tete"><span data-logo></span><a class="lien" href="#place">Réserver</a></div>
 <div class="ecrans" aria-live="polite">
-<div class="une"><div class="milieu"><div class="heure">21 h 40</div><h1>Vous faites encore vos devis.</h1></div><img class="bonh" src="../img/plombier.webp" alt=""></div>
-<div><div><h2>Avec Cordeau, les clients prennent rendez-vous.</h2><p style="margin-top:14px">Des particuliers d’Annecy et des environs. Vous acceptez, ou pas.</p></div><div class="milieu"><div class="u-carte"><b>Fuite sous évier</b><span>Jean C., Annecy</span><span>Jeudi à 11 h 45</span><div class="u-btn">Accepter</div></div></div></div>
-<div><div><h2>Le devis se fait sur place. La facture suit.</h2><p style="margin-top:14px">Vos lignes sont gardées. Le client signe sur son téléphone.</p></div><div class="milieu"><div class="u-carte"><b>Facture de Jean</b><div class="u-ligne"><span>Chauffe-eau 200 L</span><b>450 €</b></div><div class="u-ligne"><span>Pose, 4 h</span><b>200 €</b></div><div><span class="tampon">PAYÉE</span></div></div></div></div>
-<div><div><h2>Les urgences, seulement quand vous voulez.</h2><p style="margin-top:14px">Vous entrez dans le SOS deux heures. Le reste du temps, on vous laisse tranquille.</p></div><div class="milieu"><div class="u-carte" style="align-items:center"><div class="u-rond sos"><span>Dans le SOS</span><b>2 h 00</b></div></div></div></div>
+<div class="une"><div class="milieu"><div class="heure">21 h 40</div><h1>Vous faites encore vos devis.</h1></div><img class="bonh" src="../img/plombier.webp?v=2" alt=""></div>
+<div><div><h2>Avec Cordeau, les clients prennent rendez-vous.</h2><p style="margin-top:14px">De Poisy à Thônes, en passant par Sevrier. Vous acceptez, ou pas.</p></div><div class="milieu"><div class="u-carte"><b>Fuite sous évier</b><span>Jean C., Seynod</span><span>Jeudi à 11 h 45</span><div class="u-btn">Accepter</div></div></div></div>
+<div><div><h2>La facture part en électronique. Un bouton.</h2><p style="margin-top:14px">Ce sera obligatoire le 1er septembre 2027. Avec Cordeau, c’est déjà réglé.</p></div><div class="milieu"><div class="u-carte"><b>Facture de Jean</b><div class="u-ligne"><span>Chauffe-eau 200 L</span><b>450 €</b></div><div class="u-ligne"><span>Pose, 4 h</span><b>200 €</b></div><div class="u-btn" style="background:var(--vert);color:#fff">Envoyée en électronique</div></div></div></div>
+<div><div><h2>Les urgences, seulement quand vous voulez.</h2><p style="margin-top:14px">Vous entrez dans le SOS deux heures. Le client proche vous appelle directement, sans commission.</p></div><div class="milieu"><div class="u-carte" style="align-items:center"><div class="u-rond sos"><span>Dans le SOS</span><b>2 h 00</b></div></div></div></div>
 <div><div><h2>Rien à payer avant l’ouverture. Puis 90 jours offerts.</h2><p style="margin-top:14px">Pour les 50 premiers. Ouverture en mars 2027.</p></div><div class="milieu"><p>Ensuite, si vous restez :</p><div class="prix"><b>39,20 €</b><span>HT par mois</span></div><p>au lieu de 49 €, tant que votre abonnement continue. Aucune commission.</p></div></div>
 </div><div class="bas"><button class="avant" type="button" aria-label="Écran précédent" hidden>‹</button><button class="btn" type="button" data-suivant></button></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js"></script>
+<script src="../commun.js?v=2"></script>
 <script>
-const E=$$('.ecrans>div'),P=$$('.perles span'),B=$('[data-suivant]'),A=$('.avant'),T=['Une minute pour changer ça','Et le devis ?','Et les urgences ?','Combien ça coûte ?','Réserver ma place'];let i=0;
+const E=$$('.ecrans>div'),P=$$('.perles span'),B=$('[data-suivant]'),A=$('.avant'),T=['Une minute pour changer ça','Et la facture ?','Et les urgences ?','Combien ça coûte ?','Réserver ma place'];let i=0;
 const va=n=>{i=Math.max(0,Math.min(4,n));E.forEach((x,k)=>{x.classList.toggle('actif',k===i);x.classList.toggle('passe',k<i);x.inert=k!==i});P.forEach((x,k)=>{x.classList.toggle('ok',k<=i);x.classList.toggle('la',k===i)});$('.perles i').style.width=i*25+'%';B.textContent=T[i];A.hidden=!i};
 B.onclick=()=>i<4?va(i+1):$('#place').scrollIntoView({behavior:calme?'auto':'smooth'});A.onclick=()=>va(i-1);
 let x0=null;const h=$('.histoire');h.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});h.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)va(i+(d<0?1:-1))},{passive:true});

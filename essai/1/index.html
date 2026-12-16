@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Des clients à Annecy, moins de papiers le soir · Cordeau</title>
+<title>Un client à Sevrier, un autre à Poisy · Cordeau</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css">
+<link rel="stylesheet" href="../commun.css?v=2">
 <style>
 .intro{padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:22px}
@@ -27,20 +27,20 @@
 </head>
 <body data-page="1">
 <header class="bloc tete"><span data-logo></span><a class="lien" href="#place">Réserver</a></header>
-<section class="bloc intro"><h1>Des clients à Annecy. Moins de papiers le soir.</h1><p class="large doux">Cordeau, c’est l’outil des artisans du bassin annécien : les clients y prennent rendez-vous, et vos devis et factures s’y font en quelques gestes.</p></section>
+<section class="bloc intro"><h1>Un client à Sevrier. Un autre à Poisy. Et moins de papiers le soir.</h1><p class="large doux">Cordeau, c’est l’outil des artisans du bassin annécien : les clients y prennent rendez-vous, les urgences vous appellent si vous le voulez, et la facture électronique est déjà réglée.</p></section>
 <section class="bloc"><h2 style="font-size:24px;margin-top:30px;text-align:center">Touchez votre métier</h2><div class="m" role="group" aria-label="Votre métier"></div></section>
-<section class="bloc jour" id="jour"><div class="verrou" aria-live="polite"></div><div style="display:flex;flex-direction:column;gap:16px"><h2 id="phrase"></h2><p class="large">Les particuliers vous trouvent, choisissent un créneau, et vous acceptez ou non. Le planning, le devis et la facture suivent.</p><a class="btn" href="#place" style="max-width:430px">Réserver ma place</a></div></section>
+<section class="bloc jour" id="jour"><div class="verrou" aria-live="polite"></div><div style="display:flex;flex-direction:column;gap:16px"><h2 id="phrase"></h2><p class="large">Les clients prennent rendez-vous, les urgences sonnent seulement si vous êtes libre, et vos factures partent en électronique.</p><a class="btn" href="#place" style="max-width:430px">Réserver ma place</a></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js"></script>
+<script src="../commun.js?v=2"></script>
 <script>
-const J={plombier:['Une journée de plombier','Fuite sous évier','Annecy, jeudi à 11 h 45','Chauffe-eau 200 L','Fuite d’eau à Sevrier'],electricien:['Une journée d’électricien','Tableau à remplacer','Seynod, jeudi à 14 h','Mise aux normes du tableau','Plus de courant à Annecy'],serrurier:['Une journée de serrurier','Serrure à changer','Annecy-le-Vieux, jeudi à 9 h','Cylindre et pose','Porte claquée à Cran-Gevrier'],nuisibles:['Une journée sans nuisibles','Nid de guêpes','Sevrier, jeudi à 10 h','Traitement et contrôle','Guêpes dans une chambre'],paysagiste:['Une journée de paysagiste','Haie à tailler','Veyrier-du-Lac, jeudi à 8 h 30','Entretien du jardin','']};
+const J={plombier:['Une journée de plombier','Fuite sous évier','Saint-Jorioz, jeudi à 11 h 45','Chauffe-eau 200 L','Fuite d’eau à Sevrier'],electricien:['Une journée d’électricien','Tableau à remplacer','Seynod, jeudi à 14 h','Mise aux normes du tableau','Plus de courant à Meythet'],serrurier:['Une journée de serrurier','Serrure à changer','Annecy-le-Vieux, jeudi à 9 h','Cylindre et pose','Porte claquée à Cran-Gevrier'],nuisibles:['Une journée sans nuisibles','Nid de guêpes','Sevrier, jeudi à 10 h','Traitement et contrôle','Guêpes dans une chambre'],paysagiste:['Une journée de paysagiste','Haie à tailler','Veyrier-du-Lac, jeudi à 8 h 30','Entretien du jardin','']};
 const g=$('.m'),v=$('.verrou');let minuteurs=[];
-g.innerHTML=Object.entries(METIERS).map(([k,n])=>`<button type="button" data-k="${k}"><img src="../img/${k}.webp" alt="">${n}</button>`).join('');
+g.innerHTML=Object.entries(METIERS).map(([k,n])=>`<button type="button" data-k="${k}"><img src="../img/${k}.webp?v=2" alt="">${n}</button>`).join('');
 function metier(k,va){
  $$('button',g).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('[data-resa]').resa.metier(k);
  const d=J[k];$('#phrase').textContent=d[0]+', avec Cordeau.';
- const l=[['8:12','8 h 12','Nouvelle demande : '+d[1],d[2]],['12:30','12 h 30','Votre devis est signé',d[3]],['18:05','18 h 05','Votre facture est payée','Elle est prête pour votre comptable']];
+ const l=[['8:12','8 h 12','Nouvelle demande : '+d[1],d[2]],['12:30','12 h 30','Votre devis est signé',d[3]],['18:05','18 h 05','Votre facture est payée','Partie en électronique, dans les règles']];
  if(d[4])l.push(['19:20','SOS','Urgence : '+d[4],'Seulement si vous êtes disponible',1]);
  minuteurs.forEach(clearTimeout);v.innerHTML='<small>Jeudi</small><time>8:00</time>';
  minuteurs=l.map((x,i)=>setTimeout(()=>{$('time',v).textContent=x[0];v.insertAdjacentHTML('beforeend',`<div class="notif${x[4]?' sos':''}"><div><span>Cordeau</span><span>${x[1]}</span></div><b>${x[2]}</b><span>${x[3]}</span></div>`)},calme?0:500+i*900));

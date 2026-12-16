@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css">
+<link rel="stylesheet" href="../commun.css?v=2">
 <style>
 body{background:var(--sable)}
 .grille{max-width:1160px;margin:0 auto}
@@ -33,15 +33,15 @@ footer{margin-top:0}
 <div class="grille"><section class="cote"><h1><span style="white-space:nowrap">Posez-nous</span> vos questions.</h1><p class="large doux">Cordeau, l’outil des artisans du bassin annécien. Touchez une question, la réponse est courte.</p></section>
 <section class="tel4"><div class="barre"><span data-logo></span><button class="lien" type="button" data-reserver>Réserver</button></div><div class="flux" aria-live="polite"></div><div class="qs" role="group" aria-label="Vos questions"></div></section></div>
 
-<script src="../commun.js"></script>
+<script src="../commun.js?v=2"></script>
 <script>
 const F=$('.flux'),Q=$('.qs'),attends=ms=>new Promise(r=>setTimeout(r,calme?0:ms));
 const R={
- quoi:['C’est quoi, en vrai ?',['Des particuliers d’Annecy et des environs cherchent un artisan. Ils vous trouvent, choisissent un créneau, et vous acceptez ou non.','Ensuite tout est au même endroit : planning, devis signé sur le téléphone, facture, comptable.']],
- voir:['Montrez-moi',['demo']],
+ quoi:['C’est quoi, en vrai ?',['Autour du lac, de Poisy à Thônes, des particuliers cherchent un artisan. Ils vous trouvent, choisissent un créneau, et vous acceptez ou non.','Et deux choses en plus : un SOS pour les urgences près de chez vous, et la facture électronique, qui devient obligatoire en 2027.']],
+ sos:['Le SOS, comment ça marche ?',['Vous êtes libre ? Vous entrez dans le SOS, deux heures par exemple. Un client proche a une fuite : il voit votre forfait, affiche votre numéro et vous appelle. Directement, sans commission.','Quand il a votre numéro, les autres ne le voient plus pendant 10 minutes. Le reste du temps, aucun appel d’urgence.','film:sos']],
+ fact:['Et la facture électronique ?',['Le 1er septembre 2027, elle devient obligatoire pour les artisans. Entre professionnels, le PDF par email ne suffira plus.','Vous l’activez une fois, cinq minutes. Ensuite vous appuyez sur Envoyer : une plateforme agréée par l’État la transmet. C’est compris dans le prix.','film:facture']],
  prix:['Ça coûte combien ?',['Rien jusqu’à l’ouverture, en mars 2027. Puis 90 jours offerts aux 50 premiers.','Ensuite, si vous restez :<b class="gros">39,20 €</b>HT par mois, au lieu de 49 €, tant que votre abonnement continue. Une personne de plus : 9,60 € HT.']],
  com:['Vous prenez une commission ?',['Non. Zéro. Votre chantier, votre argent. Vous payez l’abonnement, c’est tout.']],
- sos:['Et les urgences ?',['Vous entrez dans le SOS quand vous êtes libre, deux heures par exemple. Le reste du temps, aucun appel d’urgence.']],
  ordi:['Je ne suis pas à l’aise avec ça',['Si vous savez envoyer un SMS, vous saurez. Un gros bouton par écran, et tout marche au téléphone.','Et on vous appelle pour démarrer avec vous.']],
  qui:['Vous êtes qui ?',['Luka Chappuis et Jules Michel. On a créé Cordeau ici, dans le bassin annécien. C’est l’un de nous deux qui vous appellera.']],
  eng:['Je m’engage à quoi ?',['À rien aujourd’hui. Pas de carte bancaire, rien à signer. Vous gardez votre place, et vous déciderez à l’ouverture.']]};
@@ -50,7 +50,7 @@ const bulle=(h,c='')=>{const d=document.createElement('div');d.className='b '+c;
 const bas=d=>{const r=d.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<70)scrollTo({top:scrollY+Math.min(r.top-80,r.bottom-innerHeight+230),behavior:calme?'auto':'smooth'})};
 function questions(){const l=Object.keys(R).filter(k=>!faits.has(k)).slice(0,4);Q.innerHTML=l.map(k=>`<button type="button" data-q="${k}">${R[k][0]}</button>`).join('')+'<button type="button" class="resv" data-q="place">Je réserve ma place</button>';$$('button',Q).forEach(b=>b.onclick=()=>b.dataset.q==='place'?place():dit(b.dataset.q))}
 async function dit(k){faits.add(k);Q.innerHTML='';bas(bulle(R[k][0],'moi'));
- for(const t of R[k][1]){const p=bulle('<i></i><i></i><i></i>','point');bas(p);await attends(650);p.remove();let d;if(t==='demo'){d=bulle('<div data-demos></div>','plein');demos($('[data-demos]',d))}else d=bulle(t);bas(d)}questions()}
+ for(const t of R[k][1]){const p=bulle('<i></i><i></i><i></i>','point');bas(p);await attends(650);p.remove();let d;if(t.startsWith('film:')){d=bulle(film(t.slice(5)),'plein');films(d)}else d=bulle(t);bas(d)}questions()}
 let pris=false;async function place(){if(pris)return $('.resa').scrollIntoView({behavior:calme?'auto':'smooth'});pris=true;Q.innerHTML='';bulle('Je réserve ma place','moi');await attends(400);const d=bulle('<div></div>','plein');reservation(d.firstChild);d.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});$$('.resv').forEach(x=>x.remove());questions();$('.resv')?.remove()}
 $('[data-reserver]').onclick=place;
 bulle('Bonjour. Avec Cordeau, les clients prennent rendez-vous avec vous, et vos devis et factures se font au téléphone.');bulle('Que voulez-vous savoir ?');questions();
