@@ -29,6 +29,11 @@ a{color:var(--marine);text-underline-offset:3px}
 .offre{background:var(--marine);color:#fff;border-radius:26px;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
 .offre p{color:#D5DFEA;font-size:18px}.offre p.fort{color:#fff;font-weight:600}
 .prix{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:18px}.prix b{font:800 clamp(62px,17vw,84px)/1 var(--titre);letter-spacing:-.04em;white-space:nowrap}
+/* dorure (dégradé de la carte de visite) : le reflet suit le défilement par --d (texte) et --r (lueur), posés par commun.js */
+:root{--or:linear-gradient(105deg,#C08F2C 0%,#E3C06A 16%,#FFF6D0 30%,#D9AC48 44%,#F3D98A 60%,#CB9A36 76%,#EBCB78 90%,#C08F2C 100%)}
+.or{background:var(--or);background-size:420px 100%;background-position:calc(var(--d,0)*1px) 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.lueur{position:relative;overflow:hidden}.lueur:after{content:"";position:absolute;inset:-20% 0;pointer-events:none;background:linear-gradient(105deg,transparent 36%,rgba(255,240,190,.1) 43%,rgba(255,246,214,.5) 50%,rgba(255,240,190,.1) 57%,transparent 64%);transform:translateX(calc((var(--r,0) - .5)*240%));z-index:2}
+.offre.lueur:after{opacity:.55}.cadre-or{position:relative}.cadre-or:before{content:"";position:absolute;inset:9px;border-radius:19px;padding:1.5px;background:var(--or);background-size:420px 100%;background-position:calc(var(--d,0)*1px) 0;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:1}
 /* réservation */
 .resa{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
 .resa form{display:flex;flex-direction:column;gap:16px}
@@ -44,10 +49,10 @@ a{color:var(--marine);text-underline-offset:3px}
 .metiers5{display:flex;gap:4px;border:0;padding:0;margin:0;min-width:0}.metiers5 legend{font-weight:600;padding:0 0 6px}
 .metiers5 button{flex:1 1 0;min-width:0;background:none;border:3px solid transparent;border-radius:16px;padding:6px 0;display:flex;flex-direction:column;align-items:center}
 .metiers5 img{height:64px;width:auto}.metiers5 button[aria-pressed=true]{background:#fff;border-color:var(--orange)}
-.carte{position:relative;overflow:hidden;background:var(--marine);color:#fff;border-radius:28px;height:340px;padding:24px}
-.carte .n{font:800 128px/.9 var(--titre);letter-spacing:-.06em;color:var(--orange);margin-top:14px}.carte .haut{display:block;margin-top:22px;font-size:19px}
-.carte .nom{position:absolute;left:24px;bottom:26px;width:52%;font:700 25px/1.1 var(--titre);overflow-wrap:anywhere}
-.carte img{position:absolute;right:6px;bottom:44px;height:224px;width:auto}.carte .trait-corde{position:absolute;left:0;right:0;bottom:0;height:9px;border-radius:0}
+.carte{position:relative;overflow:hidden;background:linear-gradient(150deg,#16314F,#0B1A2A);box-shadow:0 16px 38px rgba(11,26,42,.35);color:#fff;border-radius:28px;height:340px;padding:24px}
+.carte .n{font:800 128px/.9 var(--titre);letter-spacing:-.06em;width:max-content;padding-right:8px;margin-top:14px}.carte .haut{display:block;margin-top:22px;font-size:19px}
+.carte .nom{position:absolute;left:24px;bottom:46px;width:52%;font:700 25px/1.1 var(--titre);overflow-wrap:anywhere}
+.carte img{position:absolute;right:14px;bottom:31px;height:216px;width:auto}.carte .trait-corde{position:absolute;left:24px;right:24px;bottom:28px;height:5px}
 .suite{display:flex;flex-direction:column;gap:16px;border-left:5px solid var(--orange);padding-left:18px}.suite b{font:600 19px/1.25 var(--titre);display:block}.suite span{color:var(--doux)}
 .note{background:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
 /* vidéos et explications */

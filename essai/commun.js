@@ -9,8 +9,21 @@ const LOGO='<svg width="36" height="12" viewBox="0 0 36 12" aria-hidden="true"><
 const page=document.body.dataset.page;
 document.body.insertAdjacentHTML('afterbegin',`<div class="essai"><span>Page d’essai</span><nav aria-label="Les dix essais">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<a href="../${n}/" aria-label="Essai ${n}"${String(n)===page?' aria-current="page"':''}>${n}</a>`).join('')}</nav></div>`);
 $$('[data-logo]').forEach(e=>{e.classList.add('logo');e.innerHTML=LOGO});
-$$('[data-offre]').forEach(e=>{e.className='offre';e.innerHTML=`<h2 style="font-size:clamp(28px,7.4vw,38px)">Les 50 premiers :<br>90 jours offerts.</h2><p>Ils commencent à l’ouverture, en mars 2027. Pas aujourd’hui.</p><div class="trait-corde"></div><p>Ensuite, si vous restez :</p><div class="prix"><b>39,20 €</b><span>HT par mois</span></div><p>au lieu de 49 €, tant que votre abonnement continue. SOS et facture électronique compris. Une personne de plus : 9,60 € HT.</p><p class="fort">Aucune commission. Vous arrêtez quand vous voulez.</p>`});
+$$('[data-offre]').forEach(e=>{e.className='offre lueur cadre-or';e.innerHTML=`<h2 style="font-size:clamp(28px,7.4vw,38px)">Les 50 premiers :<br><span class="or">90 jours offerts.</span></h2><p>Ils commencent à l’ouverture, en mars 2027. Pas aujourd’hui.</p><div class="trait-corde"></div><p>Ensuite, si vous restez :</p><div class="prix"><b>39,20 €</b><span>HT par mois</span></div><p>au lieu de 49 €, tant que votre abonnement continue. SOS et facture électronique compris. Une personne de plus : 9,60 € HT.</p><p class="fort">Aucune commission. Vous arrêtez quand vous voulez.</p>`});
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="bloc"><span class="logo" style="font-size:20px">${LOGO}</span><span class="doux">Plombier, électricien, serrurier, anti-nuisibles, paysagiste.</span><nav><a href="../mentions/">Mentions légales</a><a href="../mentions/#donnees">Vos données</a><a href="/">Je cherche un artisan</a></nav></div></footer>`);
+
+/* ---- DORURE : le reflet avance avec le défilement, la souris ou l'inclinaison du téléphone ---- */
+let orX=0,orVu=scrollY,orMarche=0;
+function dorure(){orMarche=0;const p=document.querySelectorAll('.or,.lueur,.cadre-or');orVu+=(scrollY-orVu)*(calme?1:.16);
+ p.forEach(e=>{const b=e.getBoundingClientRect();if(b.bottom<-200||b.top>innerHeight+200)return;const foyer=+(e.dataset.foyer||.5),y=(b.top+b.height/2+scrollY-orVu)/innerHeight;
+  e.style.setProperty('--d',((orVu*.9)+orX*260+(+e.dataset.eclat||0)*420).toFixed(1));e.style.setProperty('--r',(e.dataset.eclat?+e.dataset.eclat*1.5-.25:.5+(foyer-y)*1.7+orX*.5).toFixed(3))});
+ if(Math.abs(scrollY-orVu)>.4)bouge()}
+const bouge=()=>{if(!orMarche){orMarche=1;requestAnimationFrame(dorure)}};
+addEventListener('scroll',bouge,{passive:true});addEventListener('resize',bouge);
+if(!calme){addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){orX=e.clientX/innerWidth-.5;bouge()}},{passive:true});
+ if(window.DeviceOrientationEvent&&!DeviceOrientationEvent.requestPermission)addEventListener('deviceorientation',e=>{if(e.gamma!=null){const x=Math.max(-.6,Math.min(.6,e.gamma/55));if(Math.abs(x-orX)>.01){orX=x;bouge()}}},{passive:true})}
+// un passage de lumière complet, quand quelque chose vient de s'imprimer
+function eclat(e,ms=1300){if(!e||calme)return bouge();const l=[e,...e.querySelectorAll('.or')],t0=performance.now();(function va(t){const k=Math.min(1,(t-t0)/ms),v=(1-Math.pow(1-k,2.2)).toFixed(3);l.forEach(x=>{if(k<1)x.dataset.eclat=v||.001;else delete x.dataset.eclat});bouge();if(k<1&&e.isConnected)requestAnimationFrame(va)})(t0)}
 
 /* ---- Annuaire des entreprises (État), 74, 73 et 01 ---- */
 async function annuaire(q,n=4){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch('https://recherche-entreprises.api.gouv.fr/search?'+new URLSearchParams({q,departement:'74,73,01',etat_administratif:'A',page:'1',per_page:String(n)}),{signal:c.signal});clearTimeout(t);if(!r.ok)return[];
@@ -47,8 +60,8 @@ function reservation(el,opt={}){
  const champ=(id,l,ac,ty,ph,aide='')=>`<div class="champ"><label for="${id}">${l}</label><input id="${id}" name="${id}" type="${ty}" autocomplete="${ac}" placeholder="${ph}" aria-describedby="${id}-f">${aide?`<small>${aide}</small>`:''}<span class="faute" id="${id}-f" role="alert"></span></div>`;
  function trois(){
   e.fait=true;
-  montre(`<h2 tabindex="-1" data-fin>${propre(e.prenom)}, votre place est gardée.</h2><div class="carte"><span class="logo" style="font-size:22px">${LOGO}</span><span class="haut">Artisan fondateur n°</span><div class="n">12</div><div class="nom">${propre(e.nom)}</div><img src="../img/joie-${e.metier}.webp?v=2" alt=""><div class="trait-corde"></div></div><p class="note"><b>Essai :</b> le n° 12 est un exemple et rien n’a été enregistré. Sur la vraie page, un bouton enverra cette carte par WhatsApp ou Facebook.</p><div class="suite"><div><b>Sous 2 jours ouvrés</b><span>On vous contacte.</span></div><div><b>En début d’année</b><span>Vous recevez votre lien et préparez votre page.</span></div><div><b>En mars, à l’ouverture</b><span>Vos 90 jours offerts commencent. Votre carte bancaire n’est demandée qu’à ce moment.</span></div><div><b>30 jours plus tard</b><span>Sans carte, la place passe au suivant.</span></div></div><button class="lien" type="button" data-encore>Recommencer l’essai</button>`,'[data-fin]');
-  $('[data-encore]',el).onclick=()=>{e.nom='';e.fait=false;un(true)};
+  montre(`<h2 tabindex="-1" data-fin>${propre(e.prenom)}, votre place est gardée.</h2><div class="carte lueur cadre-or"><span class="logo" style="font-size:22px">${LOGO}</span><span class="haut">Artisan fondateur n°</span><div class="n or">12</div><div class="nom or">${propre(e.nom)}</div><img src="../img/joie-${e.metier}.webp?v=2" alt=""><div class="trait-corde"></div></div><p class="note"><b>Essai :</b> le n° 12 est un exemple et rien n’a été enregistré. Sur la vraie page, un bouton enverra cette carte par WhatsApp ou Facebook.</p><div class="suite"><div><b>Sous 2 jours ouvrés</b><span>On vous contacte.</span></div><div><b>En début d’année</b><span>Vous recevez votre lien et préparez votre page.</span></div><div><b>En mars, à l’ouverture</b><span>Vos 90 jours offerts commencent. Votre carte bancaire n’est demandée qu’à ce moment.</span></div><div><b>30 jours plus tard</b><span>Sans carte, la place passe au suivant.</span></div></div><button class="lien" type="button" data-encore>Recommencer l’essai</button>`,'[data-fin]');
+  eclat($('.carte',el));$('[data-encore]',el).onclick=()=>{e.nom='';e.fait=false;un(true)};
  }
  un();return{opt,metier:m=>{if(!e.nom)e.metier=m},prend:x=>{if(e.fait)return;e.nom=x.nom;e.ville=x.ville||'';if(x.metier)e.metier=x.metier;deux()}};
 }
@@ -90,3 +103,4 @@ const trajet=()=>`<ol class="trajet"><li><b>Une plateforme agréée par l’Éta
 const lance=e=>{$$('.trajet li',e).forEach((l,i)=>setTimeout(()=>l.classList.add('ok'),calme?0:350+i*750))};
 $$('[data-demos]').forEach(demos);
 $$('[data-resa]').forEach(e=>{e.resa=reservation(e)});
+bouge();
