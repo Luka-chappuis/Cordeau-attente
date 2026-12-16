@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=4">
+<link rel="stylesheet" href="../commun.css?v=5">
 <style>
 .intro{padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:22px}
@@ -32,7 +32,7 @@
 <section class="bloc jour" id="jour"><div class="verrou" aria-live="polite"></div><div style="display:flex;flex-direction:column;gap:16px"><h2 id="phrase"></h2><p class="large">Les clients prennent rendez-vous, les urgences sonnent seulement si vous êtes libre, et vos factures partent en électronique.</p><a class="btn" href="#place" style="max-width:430px">Réserver ma place</a></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=4"></script>
+<script src="../commun.js?v=5"></script>
 <script>
 const J={plombier:['Une journée de plombier','Fuite sous évier','Saint-Jorioz, jeudi à 11 h 45','Chauffe-eau 200 L','Fuite d’eau à Sevrier'],electricien:['Une journée d’électricien','Tableau à remplacer','Seynod, jeudi à 14 h','Mise aux normes du tableau','Plus de courant à Meythet'],serrurier:['Une journée de serrurier','Serrure à changer','Annecy-le-Vieux, jeudi à 9 h','Cylindre et pose','Porte claquée à Cran-Gevrier'],nuisibles:['Une journée sans nuisibles','Nid de guêpes','Sevrier, jeudi à 10 h','Traitement et contrôle','Guêpes dans une chambre'],paysagiste:['Une journée de paysagiste','Haie à tailler','Veyrier-du-Lac, jeudi à 8 h 30','Entretien du jardin','']};
 const g=$('.m'),v=$('.verrou');let minuteurs=[];

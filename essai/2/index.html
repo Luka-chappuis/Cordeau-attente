@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=4">
+<link rel="stylesheet" href="../commun.css?v=5">
 <style>
 .intro{display:grid;gap:16px;padding-top:22px}
 .intro img{height:210px;width:auto;margin:4px 12px -6px auto}
@@ -40,7 +40,7 @@
 </ol></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=4"></script>
+<script src="../commun.js?v=5"></script>
 <script>
 const fil=$('.fil'),corde=$('.corde',fil),pas=$$('.fil>ol>li');let enCours=false;
 const suit=()=>{enCours=false;const r=fil.getBoundingClientRect(),y=Math.max(0,Math.min(r.height,innerHeight*.62-r.top));corde.style.height=y+'px';pas.forEach(l=>l.classList.toggle('vu',l.offsetTop+$('.noeud',l).offsetTop+(l.offsetParent===fil?0:$('ol',fil).offsetTop)<y+8))};

@@ -12,6 +12,11 @@ $$('[data-logo]').forEach(e=>{e.classList.add('logo');e.innerHTML=LOGO});
 $$('[data-offre]').forEach(e=>{e.className='offre';e.innerHTML=`<h2 style="font-size:clamp(28px,7.4vw,38px)">Les 50 premiers :<br>90 jours offerts.</h2><p>Ils commencent à l’ouverture, en mars 2027. Pas aujourd’hui.</p><div class="trait-corde"></div><p>Ensuite, si vous restez :</p><div class="prix"><b>39,20 €</b><span>HT par mois</span></div><p>au lieu de 49 €, tant que votre abonnement continue. SOS et facture électronique compris. Une personne de plus : 9,60 € HT.</p><p class="fort">Aucune commission. Vous arrêtez quand vous voulez.</p>`});
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="bloc"><span class="logo" style="font-size:20px">${LOGO}</span><span class="doux">Plombier, électricien, serrurier, anti-nuisibles, paysagiste.</span><nav><a href="../mentions/">Mentions légales</a><a href="../mentions/#donnees">Vos données</a><a href="/">Je cherche un artisan</a></nav></div></footer>`);
 
+/* ---- Annuaire des entreprises (État), 74, 73 et 01 ---- */
+async function annuaire(q,n=4){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch('https://recherche-entreprises.api.gouv.fr/search?'+new URLSearchParams({q,departement:'74,73,01',etat_administratif:'A',page:'1',per_page:String(n)}),{signal:c.signal});clearTimeout(t);if(!r.ok)return[];
+ return((await r.json()).results||[]).map(x=>({nom:joli(x.nom_complet||x.nom_raison_sociale),ville:joli(x.siege?.libelle_commune),metier:NAF[x.activite_principale]||'',lat:x.siege?.latitude,lng:x.siege?.longitude})).filter(x=>x.nom&&!/non.?diffusible|^\[/i.test(x.nom))}catch{return[]}}
+const listeEnt=(l,tape)=>(l.length?'<p style="font-weight:600">Laquelle est la vôtre ?</p>':'<p>Pas trouvée dans l’annuaire des entreprises.</p>')+l.map((x,k)=>`<button type="button" data-k="${k}"><b>${propre(x.nom)}</b><span>${propre([METIERS[x.metier],x.ville].filter(Boolean).join(', '))}</span></button>`).join('')+`<button type="button" data-main><b>${propre(tape)}</b><span>Continuer avec ce nom</span></button>`;
+
 /* ---- Réservation ---- */
 function reservation(el,opt={}){
  el.classList.add('resa');
@@ -21,18 +26,16 @@ function reservation(el,opt={}){
  function un(focus){
   montre(`${titre}<p class="large doux">50 places pour démarrer. Rien à payer aujourd’hui.</p><form novalidate><div class="champ"><label for="ent">Le nom de votre entreprise</label><input id="ent" autocomplete="organization" placeholder="Plomberie Ravanel" enterkeyhint="search"></div><button class="btn">Trouver mon entreprise</button></form><div class="choix" aria-live="polite"></div><p class="doux">Une minute, sur votre téléphone. On vous contacte sous 2 jours ouvrés.</p><p class="note">Essai : rien n’est enregistré.</p>`,focus&&'#ent');
   const i=$('#ent',el),zone=$('.choix',el);let t,tour=0;if(e.nom)i.value=e.nom;
-  const main=()=>`<button type="button" data-main><b>${propre(i.value.trim())}</b><span>Continuer avec ce nom</span></button>`;
   const cherche=async()=>{const q=i.value.trim(),n=++tour;if(q.length<3){zone.innerHTML=q?'<p class="doux">Tapez au moins 3 lettres.</p>':'<p class="doux">Tapez le nom de votre entreprise.</p>';return}
-   zone.innerHTML='<p class="doux">Recherche…</p>';let l=[];
-   try{const c=new AbortController(),s=setTimeout(()=>c.abort(),6000);const r=await fetch('https://recherche-entreprises.api.gouv.fr/search?'+new URLSearchParams({q,departement:'74,73,01',etat_administratif:'A',page:'1',per_page:'4'}),{signal:c.signal});clearTimeout(s);if(r.ok)l=((await r.json()).results||[]).map(x=>({...x,nom:joli(x.nom_complet||x.nom_raison_sociale),ville:joli(x.siege?.libelle_commune)}))}catch{}
+   zone.innerHTML='<p class="doux">Recherche…</p>';const l=await annuaire(q);
    if(n!==tour)return;
-   zone.innerHTML=(l.length?'<p style="font-weight:600">Laquelle est la vôtre ?</p>':'<p>Pas trouvée dans l’annuaire des entreprises.</p>')+l.map((x,k)=>`<button type="button" data-k="${k}"><b>${propre(x.nom)}</b><span>${propre([METIERS[NAF[x.activite_principale]],x.ville].filter(Boolean).join(', '))}</span></button>`).join('')+main();
-   $$('button',zone).forEach(b=>b.onclick=()=>{const x=l[b.dataset.k];e.nom=x?x.nom:i.value.trim();e.ville=x?.ville||'';if(x&&NAF[x.activite_principale])e.metier=NAF[x.activite_principale];deux()})};
+   zone.innerHTML=listeEnt(l,i.value.trim());
+   $$('button',zone).forEach(b=>b.onclick=()=>{const x=l[b.dataset.k];e.nom=x?x.nom:i.value.trim();e.ville=x?.ville||'';if(x&&x.metier)e.metier=x.metier;opt.onNom&&opt.onNom(x||{nom:e.nom,ville:''});deux(true)})};
   i.oninput=()=>{clearTimeout(t);if(i.value.trim().length>2)t=setTimeout(cherche,450)};
   $('form',el).onsubmit=ev=>{ev.preventDefault();clearTimeout(t);cherche()};
  }
- function deux(){
-  montre(`<h2>Et vous ?</h2><div class="mien"><div><b>${propre(e.nom)}</b><span class="doux">${propre(e.ville)}</span></div><button class="lien" type="button" data-retour>Changer</button></div><fieldset class="metiers5"><legend>Votre métier</legend>${Object.entries(METIERS).map(([k,n])=>`<button type="button" data-m="${k}" aria-label="${n}" aria-pressed="${k===e.metier}"><img src="../img/${k}.webp?v=2" alt=""></button>`).join('')}</fieldset><form novalidate>${champ('prenom','Prénom','given-name','text','Rémi')}${champ('mobile','Mobile','tel','tel','06 12 34 56 78','Pour vous contacter sous 2 jours ouvrés.')}${champ('email','Email','email','email','remi@exemple.fr','Pour votre lien personnel, en début d’année.')}<button class="btn">Réserver ma place</button></form><p style="font-weight:600;text-align:center">Rien à payer, rien à signer.</p>`,'#prenom');
+ function deux(foc){
+  montre(`${foc?'<h2>Et vous ?</h2>':'<h2>Votre place est prête.</h2><p class="large doux">50 places pour démarrer. Rien à payer aujourd’hui.</p>'}<div class="mien"><div><b>${propre(e.nom)}</b><span class="doux">${propre(e.ville)}</span></div><button class="lien" type="button" data-retour>Changer</button></div><fieldset class="metiers5"><legend>Votre métier</legend>${Object.entries(METIERS).map(([k,n])=>`<button type="button" data-m="${k}" aria-label="${n}" aria-pressed="${k===e.metier}"><img src="../img/${k}.webp?v=2" alt=""></button>`).join('')}</fieldset><form novalidate>${champ('prenom','Prénom','given-name','text','Rémi')}${champ('mobile','Mobile','tel','tel','06 12 34 56 78','Pour vous contacter sous 2 jours ouvrés.')}${champ('email','Email','email','email','remi@exemple.fr','Pour votre lien personnel, en début d’année.')}<button class="btn">Réserver ma place</button></form><p style="font-weight:600;text-align:center">Rien à payer, rien à signer. On vous contacte sous 2 jours ouvrés.</p>`,foc&&'#prenom');
   $('[data-retour]',el).onclick=()=>un(true);
   $$('[data-m]',el).forEach(b=>b.onclick=()=>{e.metier=b.dataset.m;$$('[data-m]',el).forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $$('.champ input',el).forEach(x=>x.oninput=()=>{const c=x.closest('.champ');c.classList.remove('ko');$('.faute',c).textContent=''});
@@ -47,7 +50,7 @@ function reservation(el,opt={}){
   montre(`<h2 tabindex="-1" data-fin>${propre(e.prenom)}, votre place est gardée.</h2><div class="carte"><span class="logo" style="font-size:22px">${LOGO}</span><span class="haut">Artisan fondateur n°</span><div class="n">12</div><div class="nom">${propre(e.nom)}</div><img src="../img/joie-${e.metier}.webp?v=2" alt=""><div class="trait-corde"></div></div><p class="note"><b>Essai :</b> le n° 12 est un exemple et rien n’a été enregistré. Sur la vraie page, un bouton enverra cette carte par WhatsApp ou Facebook.</p><div class="suite"><div><b>Sous 2 jours ouvrés</b><span>On vous contacte.</span></div><div><b>En début d’année</b><span>Vous recevez votre lien et préparez votre page.</span></div><div><b>En mars, à l’ouverture</b><span>Vos 90 jours offerts commencent. Votre carte bancaire n’est demandée qu’à ce moment.</span></div><div><b>30 jours plus tard</b><span>Sans carte, la place passe au suivant.</span></div></div><button class="lien" type="button" data-encore>Recommencer l’essai</button>`,'[data-fin]');
   $('[data-encore]',el).onclick=()=>{e.nom='';e.fait=false;un(true)};
  }
- un();return{metier:m=>{if(!e.nom)e.metier=m}};
+ un();return{opt,metier:m=>{if(!e.nom)e.metier=m},prend:x=>{if(e.fait)return;e.nom=x.nom;e.ville=x.ville||'';if(x.metier)e.metier=x.metier;deux()}};
 }
 /* ---- Démonstrations jouées dans un téléphone ---- */
 const DEMOS={
