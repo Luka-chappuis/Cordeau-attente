@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=3">
+<link rel="stylesheet" href="../commun.css?v=4">
 <style>
 .s7{min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:14px 20px 26px;transition:background .45s,color .45s;--f7:var(--rouge);background:var(--f7);color:#fff}
 .s7.nuit{--f7:var(--marine)}.s7.jour{--f7:var(--creme);color:var(--marine)}.s7 .tete .lien{color:inherit}
@@ -28,7 +28,7 @@
 <section class="s7"><div class="tete" style="max-width:1120px;width:100%;margin:0 auto"><span data-logo></span><a class="lien" href="#place">Réserver</a></div><div aria-live="polite" id="jeu" style="flex:1;display:flex"></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=3"></script>
+<script src="../commun.js?v=4"></script>
 <script>
 const U={plombier:['Fuite d’eau','J’ai de l’eau partout sous l’évier. Vous pouvez venir ?','Réparation de la fuite'],electricien:['Plus de courant','Tout a sauté, on est dans le noir. Vous pouvez venir ?','Remise en service'],serrurier:['Porte claquée','Je suis dehors, mes clés sont dedans. Vous pouvez venir ?','Ouverture de porte'],nuisibles:['Nid de guêpes','Il y a des guêpes dans la chambre du petit. Vous pouvez venir ?','Traitement du nid']};
 const S7=$('.s7'),Z=$('#jeu');let m='plombier',eur=120,joue=0;

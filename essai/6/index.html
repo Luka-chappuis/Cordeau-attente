@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=3">
+<link rel="stylesheet" href="../commun.css?v=4">
 <style>
 body{background:#EFE6D6}footer{background:#E6DAC4}
 .intro{padding-top:18px;display:grid;gap:10px}
@@ -34,7 +34,7 @@ body{background:#EFE6D6}footer{background:#E6DAC4}
 <div class="bon" id="place"><div data-bon></div></div></div></section>
 <section class="bloc" style="padding-top:56px"><div data-voir></div></section>
 
-<script src="../commun.js?v=3"></script>
+<script src="../commun.js?v=4"></script>
 <script>
 reservation($('[data-bon]'),{onChange:e=>{$('[data-pour]').textContent=e.nom||'Votre entreprise';$('.sceau').classList.toggle('mis',!!e.fait)}});
 </script>
