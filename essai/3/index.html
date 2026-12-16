@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 h 40, vous faites encore vos devis · Cordeau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6ED">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun.css">
+<style>
+.histoire{background:var(--marine);color:#fff;min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:18px 20px 22px;position:relative;overflow:hidden}
+.perles{position:relative;display:flex;justify-content:space-between;align-items:center;height:20px;margin-bottom:8px}
+.perles:before{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.35)}
+.perles i{position:absolute;left:0;height:5px;background:var(--corde);transition:width .4s}
+.perles span{position:relative;width:13px;height:13px;border-radius:50%;background:#8FA3B8;transition:.3s}.perles span.ok{background:var(--orange)}.perles span.la{transform:scale(1.35)}
+.histoire .tete{padding:6px 0}.histoire .lien{color:#fff}
+.ecrans{flex:1;display:grid}.ecrans>div{grid-area:1/1;display:flex;flex-direction:column;gap:14px;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .35s,transform .35s,visibility .35s;padding:14px 0 20px}
+.ecrans>.actif{opacity:1;visibility:visible;transform:none}.ecrans>.passe{transform:translateX(-26px)}
+.ecrans p{color:#D5DFEA;font-size:19px}.ecrans .u-carte{color:var(--marine);padding:18px;font-size:17px;max-width:440px;width:100%}.ecrans .u-carte b{font-size:20px}
+.heure{font:700 clamp(96px,27vw,200px)/.86 var(--titre);letter-spacing:-.06em;color:var(--orange);white-space:nowrap}
+.histoire h1,.histoire h2{font-size:clamp(34px,9.4vw,68px)}.milieu{margin:auto 0;display:flex;flex-direction:column;gap:14px}
+.bas{display:flex;gap:10px}.bas .avant{flex:0 0 58px;border:2px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:16px;font-size:24px}
+.bonh{position:absolute;right:16px;bottom:94px;height:min(190px,24svh);width:auto}
+@media(min-width:860px){.histoire{padding:30px max(40px,calc(50vw - 560px)) 36px;min-height:min(820px,calc(100svh - 48px))}.bas{max-width:460px}.ecrans>div{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}.ecrans>.une{display:flex;justify-content:center;align-items:flex-start}.une h1{max-width:640px}.bonh{height:340px;right:max(60px,calc(50vw - 520px));bottom:110px}.ecrans p{font-size:23px}}
+</style>
+</head>
+<body data-page="3">
+<section class="histoire" aria-label="Cordeau en une minute"><div class="perles"><i></i><span></span><span></span><span></span><span></span><span></span></div><div class="tete"><span data-logo></span><a class="lien" href="#place">Réserver</a></div>
+<div class="ecrans" aria-live="polite">
+<div class="une"><div class="milieu"><div class="heure">21 h 40</div><h1>Vous faites encore vos devis.</h1></div><img class="bonh" src="../img/plombier.webp" alt=""></div>
+<div><div><h2>Avec Cordeau, les clients prennent rendez-vous.</h2><p style="margin-top:14px">Des particuliers d’Annecy et des environs. Vous acceptez, ou pas.</p></div><div class="milieu"><div class="u-carte"><b>Fuite sous évier</b><span>Jean C., Annecy</span><span>Jeudi à 11 h 45</span><div class="u-btn">Accepter</div></div></div></div>
+<div><div><h2>Le devis se fait sur place. La facture suit.</h2><p style="margin-top:14px">Vos lignes sont gardées. Le client signe sur son téléphone.</p></div><div class="milieu"><div class="u-carte"><b>Facture de Jean</b><div class="u-ligne"><span>Chauffe-eau 200 L</span><b>450 €</b></div><div class="u-ligne"><span>Pose, 4 h</span><b>200 €</b></div><div><span class="tampon">PAYÉE</span></div></div></div></div>
+<div><div><h2>Les urgences, seulement quand vous voulez.</h2><p style="margin-top:14px">Vous entrez dans le SOS deux heures. Le reste du temps, on vous laisse tranquille.</p></div><div class="milieu"><div class="u-carte" style="align-items:center"><div class="u-rond sos"><span>Dans le SOS</span><b>2 h 00</b></div></div></div></div>
+<div><div><h2>Rien à payer avant l’ouverture. Puis 90 jours offerts.</h2><p style="margin-top:14px">Pour les 50 premiers. Ouverture en mars 2027.</p></div><div class="milieu"><p>Ensuite, si vous restez :</p><div class="prix"><b>39,20 €</b><span>HT par mois</span></div><p>au lieu de 49 €, tant que votre abonnement continue. Aucune commission.</p></div></div>
+</div><div class="bas"><button class="avant" type="button" aria-label="Écran précédent" hidden>‹</button><button class="btn" type="button" data-suivant></button></div></section>
+<section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
+<section class="bloc" style="padding-top:64px"><div data-voir></div></section>
+<script src="../commun.js"></script>
+<script>
+const E=$$('.ecrans>div'),P=$$('.perles span'),B=$('[data-suivant]'),A=$('.avant'),T=['Une minute pour changer ça','Et le devis ?','Et les urgences ?','Combien ça coûte ?','Réserver ma place'];let i=0;
+const va=n=>{i=Math.max(0,Math.min(4,n));E.forEach((x,k)=>{x.classList.toggle('actif',k===i);x.classList.toggle('passe',k<i);x.inert=k!==i});P.forEach((x,k)=>{x.classList.toggle('ok',k<=i);x.classList.toggle('la',k===i)});$('.perles i').style.width=i*25+'%';B.textContent=T[i];A.hidden=!i};
+B.onclick=()=>i<4?va(i+1):$('#place').scrollIntoView({behavior:calme?'auto':'smooth'});A.onclick=()=>va(i-1);
+let x0=null;const h=$('.histoire');h.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});h.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)va(i+(d<0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{if(/^(INPUT|VIDEO)$/.test(e.target.tagName)||scrollY>innerHeight*.5)return;if(e.key==='ArrowRight')va(i+1);if(e.key==='ArrowLeft')va(i-1)});va(0);
+</script>
+</body>
+</html>

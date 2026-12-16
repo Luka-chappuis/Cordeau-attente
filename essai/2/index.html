@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De l’appel du client à la facture payée · Cordeau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6ED">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun.css">
+<style>
+.intro{display:grid;gap:16px;padding-top:22px}
+.intro img{height:210px;width:auto;margin:4px 12px -6px auto}
+.fil{position:relative;padding-bottom:10px}
+.fil .rail,.fil .corde{position:absolute;left:33px;top:0;bottom:0;width:8px;border-radius:4px}
+.fil .rail{background:var(--trait)}.fil .corde{background:var(--corde-v);bottom:auto;height:0}
+.fil ol{position:relative;display:grid;gap:64px;padding:34px 0 20px}
+.fil li{position:relative;padding-left:56px;display:grid;gap:16px}
+.noeud{position:absolute;left:-1px;top:2px;width:36px;height:36px;border-radius:50%;background:var(--trait);border:5px solid var(--creme);transition:background .3s,transform .3s}
+.vu .noeud{background:var(--marine);transform:scale(1.15)}.vu.urg .noeud{background:var(--rouge)}
+.h{font-weight:600;color:var(--texte-orange);font-size:18px}.txt{display:grid;gap:8px}.fil h2{font-size:clamp(29px,7.6vw,46px)}
+.obj{opacity:.25;transform:translateY(22px);transition:opacity .5s,transform .5s}.vu .obj{opacity:1;transform:none}
+.obj .u-carte{padding:18px;gap:8px;font-size:17px;max-width:420px}.obj .u-carte b{font-size:20px}
+.obj .u-rond{margin:0;width:200px;height:200px}
+@media(min-width:860px){.intro{grid-template-columns:1fr 300px;align-items:end;padding-top:44px}.intro img{height:330px}.intro .btn{max-width:360px}
+.fil .rail,.fil .corde{left:calc(50% - 4px)}.fil li{padding:0;grid-template-columns:1fr 1fr;gap:130px;align-items:center}.noeud{left:calc(50% - 23px);top:calc(50% - 23px);width:46px;height:46px}
+.fil li:nth-child(even) .txt{order:2}.fil li:nth-child(odd) .obj{justify-self:start}.fil li:nth-child(even) .obj{justify-self:end}.obj .u-carte{width:420px}.fil ol{gap:90px;padding:60px 0}}
+</style>
+</head>
+<body data-page="2">
+<header class="bloc tete"><span data-logo></span><a class="lien" href="#place">Réserver</a></header>
+<section class="bloc intro"><div style="display:grid;gap:16px"><h1>De l’appel du client à la facture payée.</h1><p class="large doux">Cordeau est l’outil des artisans du bassin annécien. Suivez la corde : voilà une journée avec.</p><a class="btn" href="#place">Réserver ma place</a></div><img src="../img/plombier.webp" alt="" width="271" height="424"></section>
+<section class="bloc fil"><div class="rail" style="margin-left:0"></div><div class="corde"></div><ol>
+<li><span class="noeud"></span><div class="txt"><span class="h">8 h 12</span><h2>Un client vous trouve</h2><p class="large doux">Il dit ce qu’il lui faut, où, et quand. Vous acceptez, ou pas.</p></div><div class="obj"><div class="u-carte"><b>Fuite sous évier</b><span>Jean C., Annecy</span><span>Jeudi à 11 h 45</span><div class="u-btn">Accepter</div></div></div></li>
+<li><span class="noeud"></span><div class="txt"><span class="h">Midi</span><h2>Le devis part avant le café</h2><p class="large doux">Vos lignes sont déjà écrites. Jean signe sur son téléphone.</p></div><div class="obj"><div class="u-carte"><b>Devis pour Jean</b><div class="u-ligne"><span>Chauffe-eau 200 L</span><b>450 €</b></div><div class="u-ligne"><span>Pose, 4 h</span><b>200 €</b></div><div><span class="tampon">SIGNÉ</span></div></div></div></li>
+<li><span class="noeud"></span><div class="txt"><span class="h">14 h</span><h2>Vous partez, Jean le sait</h2><p class="large doux">Un bouton avant de partir, et il est prévenu.</p></div><div class="obj"><div class="u-carte"><b>14 h, chez Jean</b><span>1 rue du Cordeau, Annecy</span><div class="u-btn">Je pars, prévenir Jean</div></div></div></li>
+<li><span class="noeud"></span><div class="txt"><span class="h">17 h</span><h2>La facture est déjà faite</h2><p class="large doux">Elle reprend le devis signé. Votre comptable l’a en un envoi.</p></div><div class="obj"><div class="u-carte"><b>Facture de Jean</b><div class="u-ligne"><span>Total HT</span><b>650 €</b></div><div><span class="tampon">PAYÉE</span></div></div></div></li>
+<li class="urg"><span class="noeud"></span><div class="txt"><span class="h">Le soir</span><h2>Une urgence ? Si vous voulez</h2><p class="large doux">Vous entrez dans le SOS deux heures, ou jamais. C’est vous qui décidez.</p></div><div class="obj"><div class="u-rond sos"><span>Dans le SOS</span><b>2 h 00</b></div></div></li>
+</ol></section>
+<section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
+<section class="bloc" style="padding-top:64px"><div data-voir></div></section>
+<script src="../commun.js"></script>
+<script>
+const fil=$('.fil'),corde=$('.corde',fil),pas=$$('li',fil);let enCours=false;
+const suit=()=>{enCours=false;const r=fil.getBoundingClientRect(),y=Math.max(0,Math.min(r.height,innerHeight*.62-r.top));corde.style.height=y+'px';pas.forEach(l=>l.classList.toggle('vu',l.offsetTop+$('.noeud',l).offsetTop+(l.offsetParent===fil?0:$('ol',fil).offsetTop)<y+8))};
+addEventListener('scroll',()=>{if(!enCours){enCours=true;requestAnimationFrame(suit)}},{passive:true});addEventListener('resize',suit);suit();
+</script>
+</body>
+</html>

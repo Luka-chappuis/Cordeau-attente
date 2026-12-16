@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posez vos questions, réservez dans la discussion · Cordeau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6ED">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun.css">
+<style>
+body{background:var(--sable)}
+.grille{max-width:1160px;margin:0 auto}
+.tel4{background:var(--creme);min-height:calc(100svh - 48px);display:flex;flex-direction:column}
+.barre{background:var(--marine);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.barre .lien{color:#fff}
+.flux{padding:20px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:86%;padding:13px 16px;border-radius:20px 20px 20px 6px;background:#fff;font-size:18px;align-self:flex-start;animation:monte .3s ease-out both}
+.b.moi{align-self:flex-end;background:var(--marine);color:#fff;border-radius:20px 20px 6px 20px}.b.plein{max-width:100%;width:100%;padding:20px 16px}
+.b b.gros{font:800 46px/1 var(--titre);letter-spacing:-.04em;display:block;margin:4px 0}
+.b.point{display:flex;gap:6px;padding:18px}.b.point i{width:9px;height:9px;border-radius:50%;background:#8FA0B3;animation:pt 1s infinite}.b.point i:nth-child(2){animation-delay:.15s}.b.point i:nth-child(3){animation-delay:.3s}
+@keyframes pt{50%{transform:translateY(-5px)}}@keyframes monte{from{opacity:0;transform:translateY(12px)}}
+.qs{padding:6px 14px 20px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.qs button{min-height:48px;padding:8px 16px;border-radius:16px;border:2px solid var(--marine);background:none;font-weight:600;font-size:17px;text-align:left}
+.qs .resv{background:var(--orange);border-color:var(--orange);color:var(--sur-orange)}
+.cote{padding:26px 20px 6px;display:grid;gap:12px}.b .demo-choix button{font-size:17px;min-height:50px}.b .demo{grid-template-columns:1fr;justify-items:center}.b .demo .tel{grid-column:1;grid-row:auto}.b .demo .legende{text-align:center}
+footer{margin-top:0}
+@media(min-width:860px){.grille{display:grid;grid-template-columns:1fr 560px;gap:70px;padding:40px 20px 60px;align-items:start}.cote{position:sticky;top:60px;padding:40px 0}.tel4{border-radius:30px;overflow:clip;min-height:680px}}
+</style>
+</head>
+<body data-page="4">
+<div class="grille"><section class="cote"><h1><span style="white-space:nowrap">Posez-nous</span> vos questions.</h1><p class="large doux">Cordeau, l’outil des artisans du bassin annécien. Touchez une question, la réponse est courte.</p></section>
+<section class="tel4"><div class="barre"><span data-logo></span><button class="lien" type="button" data-reserver>Réserver</button></div><div class="flux" aria-live="polite"></div><div class="qs" role="group" aria-label="Vos questions"></div></section></div>
+
+<script src="../commun.js"></script>
+<script>
+const F=$('.flux'),Q=$('.qs'),attends=ms=>new Promise(r=>setTimeout(r,calme?0:ms));
+const R={
+ quoi:['C’est quoi, en vrai ?',['Des particuliers d’Annecy et des environs cherchent un artisan. Ils vous trouvent, choisissent un créneau, et vous acceptez ou non.','Ensuite tout est au même endroit : planning, devis signé sur le téléphone, facture, comptable.']],
+ voir:['Montrez-moi',['demo']],
+ prix:['Ça coûte combien ?',['Rien jusqu’à l’ouverture, en mars 2027. Puis 90 jours offerts aux 50 premiers.','Ensuite, si vous restez :<b class="gros">39,20 €</b>HT par mois, au lieu de 49 €, tant que votre abonnement continue. Une personne de plus : 9,60 € HT.']],
+ com:['Vous prenez une commission ?',['Non. Zéro. Votre chantier, votre argent. Vous payez l’abonnement, c’est tout.']],
+ sos:['Et les urgences ?',['Vous entrez dans le SOS quand vous êtes libre, deux heures par exemple. Le reste du temps, aucun appel d’urgence.']],
+ ordi:['Je ne suis pas à l’aise avec ça',['Si vous savez envoyer un SMS, vous saurez. Un gros bouton par écran, et tout marche au téléphone.','Et on vous appelle pour démarrer avec vous.']],
+ qui:['Vous êtes qui ?',['Luka Chappuis et Jules Michel. On a créé Cordeau ici, dans le bassin annécien. C’est l’un de nous deux qui vous appellera.']],
+ eng:['Je m’engage à quoi ?',['À rien aujourd’hui. Pas de carte bancaire, rien à signer. Vous gardez votre place, et vous déciderez à l’ouverture.']]};
+const faits=new Set();
+const bulle=(h,c='')=>{const d=document.createElement('div');d.className='b '+c;d.innerHTML=h;F.append(d);return d};
+const bas=d=>{const r=d.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<70)scrollTo({top:scrollY+Math.min(r.top-80,r.bottom-innerHeight+230),behavior:calme?'auto':'smooth'})};
+function questions(){const l=Object.keys(R).filter(k=>!faits.has(k)).slice(0,4);Q.innerHTML=l.map(k=>`<button type="button" data-q="${k}">${R[k][0]}</button>`).join('')+'<button type="button" class="resv" data-q="place">Je réserve ma place</button>';$$('button',Q).forEach(b=>b.onclick=()=>b.dataset.q==='place'?place():dit(b.dataset.q))}
+async function dit(k){faits.add(k);Q.innerHTML='';bas(bulle(R[k][0],'moi'));
+ for(const t of R[k][1]){const p=bulle('<i></i><i></i><i></i>','point');bas(p);await attends(650);p.remove();let d;if(t==='demo'){d=bulle('<div data-demos></div>','plein');demos($('[data-demos]',d))}else d=bulle(t);bas(d)}questions()}
+let pris=false;async function place(){if(pris)return $('.resa').scrollIntoView({behavior:calme?'auto':'smooth'});pris=true;Q.innerHTML='';bulle('Je réserve ma place','moi');await attends(400);const d=bulle('<div></div>','plein');reservation(d.firstChild);d.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});$$('.resv').forEach(x=>x.remove());questions();$('.resv')?.remove()}
+$('[data-reserver]').onclick=place;
+bulle('Bonjour. Avec Cordeau, les clients prennent rendez-vous avec vous, et vos devis et factures se font au téléphone.');bulle('Que voulez-vous savoir ?');questions();
+</script>
+</body>
+</html>
