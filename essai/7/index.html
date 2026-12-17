@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=8">
+<link rel="stylesheet" href="../commun.css?v=9">
 <style>
 .s7{min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:14px 20px 26px;transition:background .45s,color .45s;--f7:var(--rouge);background:var(--f7);color:#fff}
 .s7.nuit{--f7:var(--marine)}.s7.jour{--f7:var(--creme);color:var(--marine)}.s7 .tete .lien{color:inherit}
@@ -28,7 +28,7 @@
 <section class="s7"><div class="tete" style="max-width:1120px;width:100%;margin:0 auto"><span data-logo></span><a class="lien" href="#place">Réserver</a></div><div aria-live="polite" id="jeu" style="flex:1;display:flex"></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=8"></script>
+<script src="../commun.js?v=9"></script>
 <script>
 const U={plombier:['Fuite d’eau','J’ai de l’eau partout sous l’évier. Vous pouvez venir ?','Réparation de la fuite'],electricien:['Plus de courant','Tout a sauté, on est dans le noir. Vous pouvez venir ?','Remise en service'],serrurier:['Porte claquée','Je suis dehors, mes clés sont dedans. Vous pouvez venir ?','Ouverture de porte'],nuisibles:['Nid de guêpes','Il y a des guêpes dans la chambre du petit. Vous pouvez venir ?','Traitement du nid']};
 const S7=$('.s7'),Z=$('#jeu');let m='plombier',eur=120,joue=0;
@@ -40,7 +40,7 @@ const E7={
  prix(){scene('jour',`<h2>Combien ?</h2><p class="large doux">Votre forfait était affiché avant l’appel : le client sait à quoi s’attendre.</p><div class="somme"><button type="button" data-e="-10" aria-label="Dix euros de moins">−</button><b id="eur"></b><button type="button" data-e="10" aria-label="Dix euros de plus">+</button></div><p class="large">${U[m][2]}</p><div class="pousse"><button class="btn" data-va="part">Envoyer la facture</button></div>`);const d=()=>$('#eur').textContent=eur+' €';d();$$('[data-e]',Z).forEach(b=>b.onclick=()=>{eur=Math.max(50,Math.min(400,eur+ +b.dataset.e));d()})},
  part(){scene('nuit',`<h2>Elle est partie. En électronique.</h2>${trajet()}<p class="large">Le 1er septembre 2027, ce sera obligatoire pour les artisans. Vous venez de le faire.</p><div class="pousse"><button class="btn" data-va="fin">Et au total ?</button></div>`);lance(Z)},
  fin(){scene('jour',`<h2>Une urgence, sans paperasse.</h2><div class="bilan"><div><span>Pour vous</span><b>${eur} €</b></div><div><span>Commission Cordeau</span><b>0 €</b></div><div><span>La facture</span><b>en règle</b></div><div><span>Le prochain appel</span><b>quand vous voulez</b></div></div><p class="doux">Le montant est un exemple. Vous fixez votre forfait.</p><div class="pousse"><a class="btn" href="#place">Réserver ma place</a><button class="btn creux" data-va="sonne">Rejouer</button></div>`)},
- non(){scene('jour',`<h2>Très bien. On vous laisse tranquille.</h2><img src="../img/hamac.webp?v=2" alt="" style="width:min(330px,86%);margin:auto"><p class="large">Vous entrez dans le SOS quand vous voulez : deux heures, jusqu’à 22 h, ou vos horaires. Le reste du temps, aucun appel d’urgence.</p><div class="pousse"><button class="btn" data-va="parle">Finalement, je décroche</button><a class="btn creux" href="#place">Réserver ma place</a></div>`)}};
+ non(){scene('jour',`<h2>Très bien. On vous laisse tranquille.</h2><img src="../img/hamac.webp?v=3" alt="" style="width:min(330px,86%);margin:auto"><p class="large">Vous entrez dans le SOS quand vous voulez : deux heures, jusqu’à 22 h, ou vos horaires. Le reste du temps, aucun appel d’urgence.</p><div class="pousse"><button class="btn" data-va="parle">Finalement, je décroche</button><a class="btn creux" href="#place">Réserver ma place</a></div>`)}};
 E7.sonne();
 </script>
 </body>

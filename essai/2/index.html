@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=8">
+<link rel="stylesheet" href="../commun.css?v=9">
 <style>
 .intro{display:grid;gap:16px;padding-top:22px}
 .intro img{height:210px;width:auto;margin:4px 12px -6px auto}
@@ -36,11 +36,11 @@
 <li><span class="noeud"></span><div class="txt"><span class="h">Midi</span><h2>Le devis part avant le café</h2><p class="large doux">Vos lignes sont déjà écrites. Jean signe sur son téléphone.</p></div><div class="obj"><div class="u-carte"><b>Devis pour Jean</b><div class="u-ligne"><span>Chauffe-eau 200 L</span><b>450 €</b></div><div class="u-ligne"><span>Pose, 4 h</span><b>200 €</b></div><div><span class="tampon">SIGNÉ</span></div></div></div></li>
 <li><span class="noeud"></span><div class="txt"><span class="h">17 h</span><h2>La facture part en électronique</h2><p class="large doux">Ce sera obligatoire le 1er septembre 2027. Vous, vous appuyez sur Envoyer.</p></div><div class="obj"><div class="u-carte"><b>Facture de Jean</b><div class="u-ligne"><span>Total HT</span><b>650 €</b></div><div class="u-btn" style="background:var(--vert);color:#fff">Envoyée</div></div><div style="padding:22px 0 0 8px" data-trajet></div></div></li>
 <li class="urg"><span class="noeud"></span><div class="txt"><span class="h">19 h 30</span><h2>Une fuite, à 6 km</h2><p class="large doux">Vous êtes dans le SOS, alors le client vous appelle, directement. Pas de standard, pas de commission.</p></div><div class="obj"><div class="u-carte sosc"><span>Urgence</span><b>Fuite d’eau à Sevrier</b><span>Votre forfait : 120 €</span><div class="u-btn" style="background:#fff;color:var(--marine)">Décrocher</div></div></div></li>
-<li><span class="noeud"></span><div class="txt"><span class="h">21 h</span><h2>Vous coupez. Vraiment.</h2><p class="large doux">Hors du SOS, personne ne vous appelle pour une urgence. C’est vous qui décidez, chaque jour.</p></div><div class="obj"><img src="../img/hamac.webp?v=2" alt="" style="width:min(300px,100%)"></div></li>
+<li><span class="noeud"></span><div class="txt"><span class="h">21 h</span><h2>Vous coupez. Vraiment.</h2><p class="large doux">Hors du SOS, personne ne vous appelle pour une urgence. C’est vous qui décidez, chaque jour.</p></div><div class="obj"><img src="../img/hamac.webp?v=3" alt="" style="width:min(300px,100%)"></div></li>
 </ol></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 <section class="bloc" style="padding-top:64px"><div data-voir></div></section>
-<script src="../commun.js?v=8"></script>
+<script src="../commun.js?v=9"></script>
 <script>
 const fil=$('.fil'),corde=$('.corde',fil),pas=$$('.fil>ol>li');let enCours=false;
 const suit=()=>{enCours=false;const r=fil.getBoundingClientRect(),y=Math.max(0,Math.min(r.height,innerHeight*.62-r.top));corde.style.height=y+'px';pas.forEach(l=>l.classList.toggle('vu',l.offsetTop+$('.noeud',l).offsetTop+(l.offsetParent===fil?0:$('ol',fil).offsetTop)<y+8))};
