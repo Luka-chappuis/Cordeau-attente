@@ -174,7 +174,7 @@ $('.etl').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${(i*61.8)%100}%"
 $$('.fourgon').forEach(f=>f.innerHTML=VAN+'<span class="nom11"></span>');
 // le nom se règle à la taille du fourgon, comme chez le peintre en lettres
 const ajuste=e=>{const q=e.firstElementChild;if(!q||!e.clientWidth)return;let z=Math.min(52,e.clientHeight*.62);do{e.style.fontSize=z+'px';z*=.93}while(z>8&&(q.offsetHeight>e.clientHeight||q.scrollWidth>e.clientWidth||q.offsetWidth>e.clientWidth))};
-const ecrisNom=t=>$$('.fourgon .nom11').forEach(e=>{e.innerHTML=`<span>${propre(t||'Votre nom ici')}</span>`;e.classList.toggle('vide',!t);ajuste(e)});
+const ecrisNom=t=>$$('.fourgon .nom11').forEach(e=>{e.innerHTML=t?`<span>${propre(t)}</span>`:'';e.classList.toggle('vide',!t);ajuste(e)});
 /* ---- un geste = un jour : le défilement choisit le jour, puis on marche tout seul jusqu'à lui et la scène se joue ---- */
 const DUREE=[0,1500,2300,1700,1700,900,1700,600],B7=[0,0,0,0,0,0,0,0];
 const CIEL=[['#C4DFEE','#FBF1E0'],['#CFE5F0','#FBF3E6'],['#F4C892','#FCEBD3'],['#D9E5EE','#FBEBD6'],['#B4D6EA','#F6F3E8'],['#0F2036','#33496B'],['#B4DAF0','#FBF6ED'],['#9ED1EE','#FDF1D4']],ASC=['#FFE3A8','#FFE3A8','#FFB765','#FFDDA0','#FFE7B0','#F4F1E4','#FFE7B0','#FFD98A'],ASX=()=>L<860?[[.84,.42],[.86,.54],[.18,.56],[.86,.58],[.16,.56],[.6,.032],[.84,.54],[.8,.4]]:[[.84,.2],[.52,.36],[.5,.56],[.48,.4],[.52,.14],[.575,.13],[.53,.26],[.84,.22]],AST=[];
