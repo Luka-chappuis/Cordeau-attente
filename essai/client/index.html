@@ -96,8 +96,11 @@
 /* communs aux deux pages : métiers écrits sous les bonhommes, sept nœuds en haut */
 .scene{--sol:104px;--hp:clamp(96px,21svh,196px)}
 .m10 button{overflow:visible}.m10 button>span{position:absolute;left:50%;top:calc(100% + 21px + var(--s,0px));transform:translateX(-50%);font:600 15px/1.2 DM;letter-spacing:-.02em;white-space:nowrap;color:#fff;transition:color .2s}
-.m10 [aria-pressed=true]>span{font-weight:700}.choisi .m10 [aria-pressed=true]>span{color:#FFC48C}
-.saute img{animation:saute .5s}@keyframes saute{40%{transform:translateY(-16px)}}
+.m10 [aria-pressed=true]>span{font-weight:600}.choisi .m10 [aria-pressed=true]>span{font-weight:700}.choisi .m10 [aria-pressed=true]>span{color:#FFC48C}
+.saute img{animation:saute .5s}@keyframes saute{40%{transform:translateY(-16px) scale(1.2)}}
+/* les bonhommes d'abord : plus grands que la case, et celui qu'on regarde avance d'un pas */
+.m10 button{width:19vw;height:min(var(--hp),33vw)}.m10 img{transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,1.5,.5,1),filter .3s}.m10 .lit{z-index:1}.m10 .lit img{transform:scale(1.26)}
+.plat .m10 .lit img{transform:none}
 .fil7{display:flex;align-items:center;position:relative;gap:11px;padding:0 2px;min-height:44px}.fil7:before{content:"";position:absolute;left:4px;right:4px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:currentColor;opacity:.35}
 .fil7 i{position:relative;width:11px;height:11px;border-radius:50%;background:#B9C6D3;transition:transform .35s cubic-bezier(.3,2.2,.5,1),background .3s;transform:scale(.8)}.fil7 i.ici{background:var(--orange);transform:scale(1.2)}
 .cue.vite span{animation:vite .5s 2}@keyframes vite{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
@@ -107,8 +110,9 @@
 @media(min-width:860px){.scene{--sol:140px;--hp:clamp(150px,27svh,270px)}.m10 button>span{font-size:18px;top:calc(100% + 26px + var(--s,0px))}.fil7{gap:18px}.fil7 i{width:14px;height:14px}}
 @media(max-height:640px){.scene{--sol:96px;--hp:104px}}
 @media(max-width:379px){.m10 button:nth-of-type(even)>span{margin-top:17px}}
-@media(min-width:860px){.ouv .tx{position:relative}.ouv .cue{position:absolute;bottom:13px;left:calc(50% + 250px);white-space:nowrap;margin:0}}
-@media(min-width:860px) and (max-height:780px){.scene{--sol:128px}}
+@media(min-width:860px){.jr.ouv{padding-top:max(58px,7.4vh)}.ouv h1{font-size:clamp(46px,min(6vw,9vh),90px)}.ouv .tx{gap:8px}.m10 button{width:190px;max-width:none;height:min(calc(var(--hp)*1.02),27.500vh)}.m10 button:hover img{transform:scale(1.08)}.m10 .lit:hover img{transform:scale(1.26)}.ouv .tx{position:relative}.ouv .cue{position:absolute;bottom:13px;left:calc(50% + 250px);white-space:nowrap;margin:0}}
+@media(min-width:860px) and (max-height:780px){.scene{--sol:124px}.jr.ouv{padding-top:54px}.m10 button{height:calc(var(--hp)*.86)}}
+@media(min-width:860px){.barre.large12{width:min(560px,calc(100% - 32px))}.large12 .btn span{white-space:nowrap}}
 .ouv h1 .q{font-size:1.32em}.ouv h1 .r{color:var(--texte-orange);font-size:.735em;line-height:1.2}
 .puce12{display:flex;flex-wrap:wrap;gap:8px}.puce12 span{border:1.5px solid #CFC5B2;border-radius:999px;padding:6px 14px;font-weight:600;transition:.2s}.puce12 .ici{background:var(--marine);border-color:var(--marine);color:#fff}
 .photo12{display:flex;align-items:center;gap:12px;font-weight:600}.photo12 svg{width:78px;height:54px;border-radius:10px;flex:none}
@@ -172,7 +176,7 @@ const JOUR=[
 ()=>['Mercredi','Vous suivez tout d’ici.',`<div class="pap"><b class="g">Cordeau &amp; Fils</b><div class="suit12">${[['Il est parti','7 h 42'],['Il est chez vous','8 h 05'],['C’est fini','10 h 20'],['Facture reçue','10 h 25']].map((x,i)=>`<div data-s="${.08+i*.24}">${x[0]}<span>${x[1]}</span></div>`).join('')}</div></div>`],
 ()=>['',`${C[m][1]}</h2><p class="large" style="max-width:19em">${C[m][6]}</p><div class="etoiles" data-et role="img" aria-label="5 étoiles sur 5"><div>${ETO}</div><div class="pl11">${ETO}</div></div><h2 hidden>`,'']];
 const ouvre=k=>{$$('.ouv .q').forEach(e=>e.textContent=C[k][0]+' ?')};
-const K={suite:'La suite est dessous',tour:1.7,ouv:`<article class="jr ouv"><div class="tx"><h1><span class="q">Ça fuit ?</span><span class="r">On connaît quelqu’un.</span></h1><p class="large">Un artisan vérifié, près de chez vous. Gratuit pour vous.</p><form class="nomme"><label for="nom11">Vous habitez :</label><input id="nom11" autocomplete="address-level2" placeholder="Annecy" enterkeyhint="go"><span class="coche" hidden aria-hidden="true">✓</span><div class="choix" aria-live="polite"></div></form><p class="cue" aria-live="polite"></p></div></article>`,
+const K={suite:'La suite est dessous',glisse:'Glissez, on s’en occupe',tour:1.7,ouv:`<article class="jr ouv"><div class="tx"><h1><span class="q">Ça fuit ?</span><span class="r">On connaît quelqu’un.</span></h1><p class="large">Un artisan vérifié, près de chez vous. Gratuit pour vous.</p><form class="nomme"><label for="nom11">Vous habitez :</label><input id="nom11" autocomplete="address-level2" placeholder="Annecy" enterkeyhint="go"><span class="coche" hidden aria-hidden="true">✓</span><div class="choix" aria-live="polite"></div></form><p class="cue" aria-live="polite"></p></div></article>`,
 noms:Object.fromEntries(Object.entries(C).map(([k,x])=>[k,x[0]])),demande:'Touchez votre souci',note:()=>METIERS[m]+', on s’en occupe',
 perso:k=>`../img/${k}.webp?v=2`,metier(){ouvre(m);if(HA)HA.src=`../img/joie-${m}.webp?v=2`},
 tourne(b){ouvre(b.dataset.k);if(b.dataset.k===m){bond=1}else{b.classList.remove('saute');void b.offsetWidth;b.classList.add('saute')}},
@@ -208,18 +212,20 @@ const DUREE=K.duree,B7=[0,0,0,0,0,0,0,0];
 const CIEL=K.ciel,ASC=K.astres,AST=[],SOIR=['#EDA873','#FBE3C6'];
 const rvb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mel=(a,b,t)=>{a=rvb(a);b=rvb(b);return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join()})`},lerp=(a,b,t)=>a+(b-a)*t;
 const PE=$('.perso'),MG=$('.m10'),CUE=$('.cue'),AS=$('.astre'),ETL=$('.etl'),CI=$('.ciel'),MT=$('.monts'),CO1=$('.coll'),c1=$('.c1'),c2=$('.c2'),CR=$('.corde11'),HA=$('.ham11');HA.addEventListener('load',()=>plat||mesure());
-let L=0,HH=0,hp=0,sol=0,w=0,vit=0,T0=0,bond=0,temps=0,marche=0,sale=1,jour=-1,plat=calme,pw=0,bw=0,bh=0,tl=[1,1],pjx=0,passe=0,vue=1,vuCh=-1,sx=null,sT=-9e9,pjloin=0;const PJ=$('.proj');new IntersectionObserver(([x])=>{vue=x.isIntersecting;if(vue)bat()}).observe(SC);
+let L=0,HH=0,hp=0,sol=0,w=0,vit=0,T0=0,bond=0,temps=0,marche=0,sale=1,jour=-1,plat=calme,pw=0,bw=0,bh=0,tl=[1,1],pjx=0,passe=0,vue=1,vuCh=-1,sx=null,sT=-9e9,pjloin=0,gros=1,vise2=1;const PJ=$('.proj');new IntersectionObserver(([x])=>{vue=x.isIntersecting;if(vue)bat()}).observe(SC);
 const NS='http://www.w3.org/2000/svg',cr=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
 const PIEUX=[0,1,2].map(()=>cr('rect',{width:10,height:20,rx:4,fill:'#1A3A5C'},$('.pieux'))),NOE=[0,1,2].map(()=>cr('circle',{r:11,fill:'#1A3A5C',stroke:'#FBF6ED','stroke-width':3},$('.noeuds')));
 // pas d'urgence pour le paysagiste : son vendredi reste un coucher de soleil
 const soleils=()=>{AST.splice(0,9,...K.places(L<860));const p=m==='paysagiste';if(p)AST[5]=L<860?[.84,.55]:[.5,.5];ASC[5]=p?'#FFA463':'#F4F1E4'};
 function mesure(){if(SC.clientWidth!==L){SC.style.height='';haut()}L=SC.clientWidth;HH=$('.cadre11').clientHeight;sol=-$('.terre').offsetHeight+200;sol=-sol;hp=PE.offsetHeight||150;pw=PE.offsetWidth;tl=[MT.offsetHeight*3.8095,CO1.offsetHeight*5.8333];
  $$('[data-w]').forEach(e=>{e.style.left=(L*(.5+ +e.dataset.w+(L<860&&e.matches('.fourgon')?-.255:+e.dataset.x)))+'px';e.style.marginLeft=-e.offsetWidth/2+'px'});
- soleils();$$('button',MG).forEach((b,i)=>{b.dataset.cx=L/2+(i-2)*Math.min(L*.193,190)});bw=$('button',MG).offsetWidth;bh=$('button',MG).offsetHeight;$$('.nom11').forEach(ajuste);sale=1;bat()}
+ soleils();$$('button',MG).forEach((b,i)=>{b.dataset.cx=L/2+(i-2)*Math.min(L*.193,212)});bw=$('button',MG).offsetWidth;bh=$('button',MG).offsetHeight;$$('.nom11').forEach(ajuste);sale=1;bat()}
 
 // la corde pend un peu entre deux jours, et davantage sous celui qui marche
 const yc=(x,wx)=>{const s=(x-L/2)/L+wx,f=s-Math.floor(s);return 16*4*f*(1-f)+(x===null?0:9*Math.exp(-(((x-L/2)/60)**2)))};
-function rendu(){const wx=Math.max(0,Math.min(7,w)),va=Math.min(1,Math.abs(vit)/1.5),b6=B7[6];
+// celui qu'on regarde avance d'un pas : il grandit
+const eclaire=(bs,i)=>{bs.forEach((b,k)=>b.classList.toggle('lit',k===i));vise2=bs[i]?.dataset.k===m?1.26:1};
+function rendu(){gros+=(vise2-gros)*.16;const wx=Math.max(0,Math.min(7,w)),va=Math.min(1,Math.abs(vit)/1.5),b6=B7[6];
  const base=HH-sol,i0=Math.min(7,Math.floor(wx)),i1=Math.min(7,i0+1),f=wx-i0,N=K.nuit(),n=lerp(N[i0],N[i1],f),cl=i=>i===5&&m==='paysagiste'?SOIR:CIEL[i];
  CI.style.background=`linear-gradient(${mel(cl(i0)[0],cl(i1)[0],f)},${mel(cl(i0)[1],cl(i1)[1],f)} 72%)`;SC.style.setProperty('--nuit',n.toFixed(3));SC.classList.toggle('noir',n>.45);
  AS.style.transform=`translate(${lerp(AST[i0][0],AST[i1][0],f)*L}px,${lerp(AST[i0][1],AST[i1][1],f)*HH}px) scale(${lerp(1,L<860?.27:.6,n>.2?Math.min(1,n):0)})`;const ca=mel(ASC[i0],ASC[i1],f);AS.style.background=ca;AS.style.boxShadow=`0 0 70px 26px ${ca.replace('rgb','rgba').replace(')',`,${lerp(.5,.14,n)})`)}`;
@@ -229,14 +235,14 @@ function rendu(){const wx=Math.max(0,Math.min(7,w)),va=Math.min(1,Math.abs(vit)/
  let p='';const o=150-sol;for(let x=-10;x<=L+10;x+=12)p+=(p?'L':'M')+x+' '+(o+yc(x,wx)).toFixed(1);c1.setAttribute('d',p);c2.setAttribute('d',p);c2.setAttribute('stroke-dashoffset',((wx*L)%13).toFixed(1));
  [-1,0,1].forEach((q,i)=>{const s=Math.round(wx)+q,x=L/2+(s-wx)*L,on=s>0&&s<8;PIEUX[i].style.display=NOE[i].style.display=on?'':'none';PIEUX[i].setAttribute('x',x-5);PIEUX[i].setAttribute('y',o+2);NOE[i].setAttribute('cx',x);NOE[i].setAttribute('cy',o+yc(x,wx));NOE[i].setAttribute('fill',s<=wx+.02?'#F07918':'#1A3A5C')});
  // celui qui marche : il part de sa place dans la rangée, il finit dans le hamac
- const ph=wx*L/34,dep=Math.max(0,1-wx*1.6),sel=+($('[aria-pressed=true]',MG)?.dataset.cx||L/2),cx=lerp(L/2,sel,dep),sc=lerp(1,bh/hp*1.17,dep),fin=Math.max(0,(wx-6.72)/.28),saut=b6>.7&&b6<1?Math.sin((b6-.7)/.3*Math.PI)*30:0;
+ const ph=wx*L/34,dep=Math.max(0,1-wx*1.6),sel=+($('[aria-pressed=true]',MG)?.dataset.cx||L/2),cx=lerp(L/2,sel,dep),sc=lerp(1,bh/hp*gros,dep),fin=Math.max(0,(wx-6.72)/.28),saut=b6>.7&&b6<1?Math.sin((b6-.7)/.3*Math.PI)*30:0;
  PE.style.transform=`translate(${cx-pw/2}px,${base+yc(cx,wx)-hp+5-Math.abs(Math.sin(ph))*9*va-saut-Math.sin(bond*Math.PI)*34-Math.sin(fin*Math.PI)*70}px) rotate(${(Math.sin(ph)*4.5*va).toFixed(2)}deg) scale(${sc})`;PE.style.opacity=fin>.75?0:1;
- if(wx<1){const bs=$$('button',MG),cs=bs.map(b=>+b.dataset.cx),vise=PJ&&sx!==null&&performance.now()-sT<2600;
-  // la lumière suit la souris (ou le doigt, ou l'inclinaison du téléphone) ; laissée tranquille, elle retourne à l'artisan choisi ou reprend sa ronde
+ if(wx<1){const bs=$$('button',MG),cs=bs.map(b=>+b.dataset.cx),vise=PJ&&!choisi&&sx!==null&&performance.now()-sT<2600;
+  // la lumière suit la souris (ou le doigt, ou l'inclinaison du téléphone) ; un artisan choisi la garde sur lui
   let ch=choisi?bs.findIndex(b=>b.dataset.k===m):Math.floor(passe/K.tour)%5,vx=cs[ch];if(vise){vx=sx;ch=cs.reduce((a,c,i)=>Math.abs(c-sx)<Math.abs(cs[a]-sx)?i:a,0);if(Math.abs(cs[ch]-sx)>Math.max(60,(cs[1]-cs[0])*.62))ch=-1}
-  if(!PJ&&ch!==vuCh){vuCh=ch;K.tourne?.(bs[ch])}
+  if(!PJ){if(ch!==vuCh){vuCh=ch;K.tourne?.(bs[ch])}eclaire(bs,ch)}
   if(PJ){pjx+=(vx-pjx)*(vise?.24:.13);pjloin=Math.abs(vx-pjx);const h=L<860?[7,62]:[13,108],so=L/2+(pjx-L/2)*.42;PJ.style.clipPath=`polygon(${so-h[0]}px 0,${so+h[0]}px 0,${pjx+h[1]}px 100%,${pjx-h[1]}px 100%)`;PJ.style.transform=`translateX(${-wx*L}px)`;PJ.style.opacity=Math.max(0,1-wx*2.4);
-   const al=bs.findIndex((b,i)=>Math.abs(cs[i]-pjx)<Math.max(34,(cs[1]-cs[0])*.5));bs.forEach((b,i)=>b.classList.toggle('eteint',i!==al));PE.classList.toggle('eteint',dep>.5&&bs[al]?.dataset.k!==m)}}else PE.classList.remove('eteint');
+   const al=choisi?bs.findIndex(b=>b.dataset.k===m):bs.findIndex((b,i)=>Math.abs(cs[i]-pjx)<Math.max(34,(cs[1]-cs[0])*.5));bs.forEach((b,i)=>b.classList.toggle('eteint',i!==al));eclaire(bs,al);PE.classList.toggle('eteint',dep>.5&&bs[al]?.dataset.k!==m)}}else PE.classList.remove('eteint');
  HA.style.opacity=fin>.6?1:0;HA.style.transform=`scale(${fin>.6?1:.8})`;
  MG.style.transform=`translate3d(${-wx*L}px,0,0)`;MG.style.visibility=wx<1?'':'hidden';$$('button',MG).forEach(b=>{const x=+b.dataset.cx;const s=16*4*((x/L+.5)%1)*(1-(x/L+.5)%1);b.style.transform=`translate(${x-bw/2}px,${base+s-bh+5}px)`;b.style.setProperty('--s',-s+'px')});
  
@@ -252,14 +258,14 @@ function image(t){marche=0;const dt=Math.min(.034,(t-temps)/1000||.016);temps=t;
  // un ressort amène au jour choisi
  const but=T0;bond=Math.max(0,bond-dt*2.6);for(let i=0;i<2;i++){vit+=((but-w)*62-vit*15.4)*dt/2;w+=vit*dt/2}const pose=Math.abs(but-w)<.0012&&Math.abs(vit)<.004;if(pose){w=but;vit=0}
  let joue=0;for(let i=1;i<8;i++){if(i<T0)B7[i]=1;else if(i===T0&&Math.abs(w-i)<.22&&B7[i]<1){B7[i]=Math.min(1,B7[i]+dt*1000/DUREE[i]);joue=1}}
- rendu();sale=0;AV.classList.toggle('pret',pose&&!joue&&T0>0);GL.classList.toggle('pret',pose&&!joue);const cherche=!T0&&!choisi&&vue;if(cherche)passe+=dt;if(!pose||joue||bond||cherche||PJ&&!T0&&vue&&(pjloin>.5||performance.now()-sT<2700))bat()}
+ rendu();sale=0;AV.classList.toggle('pret',pose&&!joue&&T0>0);GL.classList.toggle('pret',pose&&!joue);const cherche=!T0&&!choisi&&vue;if(cherche)passe+=dt;if(!pose||joue||bond||cherche||!T0&&Math.abs(vise2-gros)>.004||PJ&&!T0&&vue&&(pjloin>.5||Math.abs(vise2-gros)>.004||!choisi&&performance.now()-sT<2700))bat()}
 const bat=()=>{if(!marche&&!plat){marche=1;requestAnimationFrame(image)}};
 
 // hauteur réellement visible (certains navigateurs mentent sur 100svh)
 const haut=()=>{if(!plat&&innerWidth<860)SC.style.height=Math.min(SC.clientHeight||9999,Math.max(500,innerHeight-($('.essai')?.offsetHeight||0)))+'px';else SC.style.height=''};haut();
 /* ---- un gros bouton par jour ---- */
 const AV=$('.av'),RET=$('.ret'),FIL=$$('.fil7 i');
-const bouton=()=>{$('span',AV).textContent=K.bouton(T0);AV.classList.toggle('attend',!!K.calme?.());RET.hidden=!T0;dis(T0===7?K.suite:T0<2?'Glissez':'');FIL.forEach((x,i)=>x.classList.toggle('ici',i<T0));$('.fil7')?.classList.toggle('plein',T0===7)};
+const bouton=()=>{$('span',AV).textContent=K.bouton(T0);AV.classList.toggle('attend',!!K.calme?.());RET.hidden=!T0;AV.parentNode.classList.toggle('large12',!T0);dis(T0===7?K.suite:T0?T0<2?'Glissez':'':K.glisse);FIL.forEach((x,i)=>x.classList.toggle('ici',i<T0));$('.fil7')?.classList.toggle('plein',T0===7)};
 function aller(i,net){if(plat)return PN[Math.min(7,i)].scrollIntoView();T0=Math.max(0,Math.min(7,i));if(!T0)B7.fill(0);else B7[T0]=net?0:B7[T0];if(net){w=T0;vit=0}AV.classList.remove('pret');bouton();$('.lu').textContent=T0?J[T0-1]+'. '+$('h2',PN[T0]).textContent:'';if(SC.getBoundingClientRect().top<-70)SC.scrollIntoView({behavior:'smooth'});sale=1;bat()}
 async function avance(){navigator.vibrate?.(15);if(!T0&&await K.avant?.()===false)return;if(T0===7)return K.fin();aller(T0+1)}
 AV.onclick=avance;RET.onclick=()=>aller(T0-1);
@@ -276,7 +282,7 @@ if(PJ&&!calme){const va=x=>{sx=x;sT=performance.now();if(!T0)bat()};SC.addEventL
 /* ---- le métier ---- */
 MG.insertAdjacentHTML('beforeend',Object.entries(METIERS).map(([k,n])=>`<button type="button" data-k="${k}" aria-label="${n}" aria-pressed="${k===m}"><img src="../img/${k}.webp?v=2" alt=""><span>${K.noms[k]}</span></button>`).join(''));
 let choisi=plat;const indice=()=>{CUE.innerHTML=`<span>${choisi?K.note():K.demande}</span>`};
-function metier(k,touche){m=k;$$('button',MG).forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));PE.src=K.perso(k);if(touche)choisi=true;
+function metier(k,touche){m=k;$$('button',MG).forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));PE.src=K.perso(k);if(touche){choisi=true;SC.classList.add('choisi')}
  indice();K.metier?.();
  for(let i=0;i<7;i++)remplis(i);soleils();bouton();sale=1;bat()}
 $$('button',MG).forEach(b=>b.addEventListener('click',()=>{navigator.vibrate?.(15);rep=null;metier(b.dataset.k,1);b.classList.remove('saute');void b.offsetWidth;b.classList.add('saute');bond=1;bat()}));
