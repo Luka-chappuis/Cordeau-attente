@@ -134,7 +134,7 @@
 @media(min-width:860px){.ouv .tx{position:relative}.ouv .cue{position:absolute;bottom:13px;left:calc(50% + 250px);white-space:nowrap;margin:0}}
 @media(min-width:860px) and (max-height:780px){.scene{--sol:128px}}
 /* l'ouverture : la nuit, un projecteur */
-.proj{position:absolute;left:0;bottom:calc(var(--sol) - 18px);width:190px;margin-left:-95px;height:calc(100% - var(--sol) + 18px);pointer-events:none;background:linear-gradient(rgba(255,240,196,.02),rgba(255,240,196,.5));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.proj{position:absolute;left:0;right:0;bottom:calc(var(--sol) - 18px);height:calc(100% - var(--sol) + 18px);pointer-events:none;background:linear-gradient(rgba(255,240,196,.02),rgba(255,240,196,.5))}
 .eteint img,img.eteint{filter:brightness(.36) saturate(.7)}.m10 img,.perso{transition:filter .3s,opacity .25s}.m10 .eteint>span{color:#B9CBC4}
 .ouv .large{color:#E6EDF5}.ouv h1 .or{font-size:1.22em;line-height:1.08;padding-bottom:.06em;--or:linear-gradient(100deg,#D9AC48 0,#FFF6D0 22%,#E3B557 40%,#FFEDB5 58%,#D9AC48 76%,#FFF6D0 100%)}
 @media(prefers-reduced-motion:no-preference){.ouv h1 .or{animation:orpasse 5s linear infinite}@keyframes orpasse{from{background-position:0 0}to{background-position:420px 0}}}
@@ -165,7 +165,7 @@
 .cachet .suite{border-color:#F3C65B}.cachet .suite span{color:#C9D6E3}.cachet .carte{box-shadow:0 14px 34px rgba(0,0,0,.45)}.cachet .note{color:var(--marine)}.cachet .doux{color:#C9D6E3}
 .entree>*{animation:monte .5s both}.entree>:nth-child(2){animation-delay:.12s}.entree>:nth-child(3){animation-delay:.9s}.entree>:nth-child(n+4){animation-delay:1.15s}@keyframes monte{from{opacity:0;transform:translateY(18px)}}
 .voirofr{margin-top:22px}
-@media(min-width:860px){.cachet{padding:92px 56px 46px}.trois b{font-size:44px}.trois div{font-size:18px;padding:18px 8px}.don b{width:130px;font-size:26px}.voirofr{max-width:430px;margin:26px auto 0}.proj{width:300px;margin-left:-150px}}
+@media(min-width:860px){.cachet{padding:92px 56px 46px}.trois b{font-size:44px}.trois div{font-size:18px;padding:18px 8px}.don b{width:130px;font-size:26px}.voirofr{max-width:430px;margin:26px auto 0}}
 </style>
 </head>
 <body data-page="artisan">
@@ -242,7 +242,7 @@ const DUREE=K.duree,B7=[0,0,0,0,0,0,0,0];
 const CIEL=K.ciel,ASC=K.astres,AST=[],SOIR=['#EDA873','#FBE3C6'];
 const rvb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mel=(a,b,t)=>{a=rvb(a);b=rvb(b);return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join()})`},lerp=(a,b,t)=>a+(b-a)*t;
 const PE=$('.perso'),MG=$('.m10'),CUE=$('.cue'),AS=$('.astre'),ETL=$('.etl'),CI=$('.ciel'),MT=$('.monts'),CO1=$('.coll'),c1=$('.c1'),c2=$('.c2'),CR=$('.corde11'),HA=$('.ham11');HA.addEventListener('load',()=>plat||mesure());
-let L=0,HH=0,hp=0,sol=0,w=0,vit=0,T0=0,bond=0,temps=0,marche=0,sale=1,jour=-1,plat=calme,pw=0,bw=0,bh=0,tl=[1,1],pjx=0,passe=0,vue=1,vuCh=-1;const PJ=$('.proj');new IntersectionObserver(([x])=>{vue=x.isIntersecting;if(vue)bat()}).observe(SC);
+let L=0,HH=0,hp=0,sol=0,w=0,vit=0,T0=0,bond=0,temps=0,marche=0,sale=1,jour=-1,plat=calme,pw=0,bw=0,bh=0,tl=[1,1],pjx=0,passe=0,vue=1,vuCh=-1,sx=null,sT=-9e9,pjloin=0;const PJ=$('.proj');new IntersectionObserver(([x])=>{vue=x.isIntersecting;if(vue)bat()}).observe(SC);
 const NS='http://www.w3.org/2000/svg',cr=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
 const PIEUX=[0,1,2].map(()=>cr('rect',{width:10,height:20,rx:4,fill:'#1A3A5C'},$('.pieux'))),NOE=[0,1,2].map(()=>cr('circle',{r:11,fill:'#1A3A5C',stroke:'#FBF6ED','stroke-width':3},$('.noeuds')));
 // pas d'urgence pour le paysagiste : son vendredi reste un coucher de soleil
@@ -265,8 +265,12 @@ function rendu(){const wx=Math.max(0,Math.min(7,w)),va=Math.min(1,Math.abs(vit)/
  // celui qui marche : il part de sa place dans la rangée, il finit dans le hamac
  const ph=wx*L/34,dep=Math.max(0,1-wx*1.6),sel=+($('[aria-pressed=true]',MG)?.dataset.cx||L/2),cx=lerp(L/2,sel,dep),sc=lerp(1,bh/hp*1.17,dep),fin=Math.max(0,(wx-6.72)/.28),saut=b6>.7&&b6<1?Math.sin((b6-.7)/.3*Math.PI)*30:0;
  PE.style.transform=`translate(${cx-pw/2}px,${base+yc(cx,wx)-hp+5-Math.abs(Math.sin(ph))*9*va-saut-Math.sin(bond*Math.PI)*34-Math.sin(fin*Math.PI)*70}px) rotate(${(Math.sin(ph)*4.5*va).toFixed(2)}deg) scale(${sc})`;PE.style.opacity=fin>.75?0:1;
- if(wx<1){const bs=$$('button',MG),ch=choisi?bs.findIndex(b=>b.dataset.k===m):Math.floor(passe/K.tour)%5;if(ch!==vuCh){vuCh=ch;K.tourne?.(bs[ch])}
-  if(PJ){const vx=+bs[ch].dataset.cx;pjx+=(vx-pjx)*.16;PJ.style.transform=`translateX(${pjx-wx*L}px)`;PJ.style.opacity=Math.max(0,1-wx*2.4);bs.forEach((b,i)=>b.classList.toggle('eteint',i!==ch));PE.classList.toggle('eteint',dep>.5&&bs[ch].dataset.k!==m)}}else PE.classList.remove('eteint');
+ if(wx<1){const bs=$$('button',MG),cs=bs.map(b=>+b.dataset.cx),vise=PJ&&sx!==null&&performance.now()-sT<2600;
+  // la lumière suit la souris (ou le doigt, ou l'inclinaison du téléphone) ; laissée tranquille, elle retourne à l'artisan choisi ou reprend sa ronde
+  let ch=choisi?bs.findIndex(b=>b.dataset.k===m):Math.floor(passe/K.tour)%5,vx=cs[ch];if(vise){vx=sx;ch=cs.reduce((a,c,i)=>Math.abs(c-sx)<Math.abs(cs[a]-sx)?i:a,0);if(Math.abs(cs[ch]-sx)>Math.max(60,(cs[1]-cs[0])*.62))ch=-1}
+  if(!PJ&&ch!==vuCh){vuCh=ch;K.tourne?.(bs[ch])}
+  if(PJ){pjx+=(vx-pjx)*(vise?.24:.13);pjloin=Math.abs(vx-pjx);const h=L<860?[7,62]:[13,108],so=L/2+(pjx-L/2)*.42;PJ.style.clipPath=`polygon(${so-h[0]}px 0,${so+h[0]}px 0,${pjx+h[1]}px 100%,${pjx-h[1]}px 100%)`;PJ.style.transform=`translateX(${-wx*L}px)`;PJ.style.opacity=Math.max(0,1-wx*2.4);
+   const al=bs.findIndex((b,i)=>Math.abs(cs[i]-pjx)<Math.max(34,(cs[1]-cs[0])*.5));bs.forEach((b,i)=>b.classList.toggle('eteint',i!==al));PE.classList.toggle('eteint',dep>.5&&bs[al]?.dataset.k!==m)}}else PE.classList.remove('eteint');
  HA.style.opacity=fin>.6?1:0;HA.style.transform=`scale(${fin>.6?1:.8})`;
  MG.style.transform=`translate3d(${-wx*L}px,0,0)`;MG.style.visibility=wx<1?'':'hidden';$$('button',MG).forEach(b=>{const x=+b.dataset.cx;const s=16*4*((x/L+.5)%1)*(1-(x/L+.5)%1);b.style.transform=`translate(${x-bw/2}px,${base+s-bh+5}px)`;b.style.setProperty('--s',-s+'px')});
  
@@ -282,7 +286,7 @@ function image(t){marche=0;const dt=Math.min(.034,(t-temps)/1000||.016);temps=t;
  // un ressort amène au jour choisi
  const but=T0;bond=Math.max(0,bond-dt*2.6);for(let i=0;i<2;i++){vit+=((but-w)*62-vit*15.4)*dt/2;w+=vit*dt/2}const pose=Math.abs(but-w)<.0012&&Math.abs(vit)<.004;if(pose){w=but;vit=0}
  let joue=0;for(let i=1;i<8;i++){if(i<T0)B7[i]=1;else if(i===T0&&Math.abs(w-i)<.22&&B7[i]<1){B7[i]=Math.min(1,B7[i]+dt*1000/DUREE[i]);joue=1}}
- rendu();sale=0;AV.classList.toggle('pret',pose&&!joue&&T0>0);GL.classList.toggle('pret',pose&&!joue);const cherche=!T0&&!choisi&&vue;if(cherche)passe+=dt;if(!pose||joue||bond||cherche||PJ&&!T0&&vue&&Math.abs(pjx-+($('[aria-pressed=true]',MG)?.dataset.cx||0))>.5&&choisi)bat()}
+ rendu();sale=0;AV.classList.toggle('pret',pose&&!joue&&T0>0);GL.classList.toggle('pret',pose&&!joue);const cherche=!T0&&!choisi&&vue;if(cherche)passe+=dt;if(!pose||joue||bond||cherche||PJ&&!T0&&vue&&(pjloin>.5||performance.now()-sT<2700))bat()}
 const bat=()=>{if(!marche&&!plat){marche=1;requestAnimationFrame(image)}};
 
 // hauteur réellement visible (certains navigateurs mentent sur 100svh)
@@ -300,6 +304,9 @@ SC.addEventListener('touchmove',e=>{if(!dx||plat)return;const a=e.touches[0].cli
 SC.addEventListener('touchend',e=>{if(!dx||!pris)return;const v=pris===1?e.changedTouches[0].clientX-dx[0]:e.changedTouches[0].clientY-dx[1];dx=null;if(Math.abs(v)<32)return;if(v<0){if(T0<7||pris===1)avance()}else if(T0)aller(T0-1)});
 SC.addEventListener('click',e=>{if(innerWidth>859||plat||!T0||T0===7||AV.classList.contains('attend')||e.target.closest('button,a,input,label,.choix'))return;avance()});
 addEventListener('keydown',e=>{if(plat||e.target.closest('input,.tdb,.tout,.resa')||SC.getBoundingClientRect().bottom<200)return;if(e.key==='ArrowRight'&&T0<7)avance();if(e.key==='ArrowLeft'&&T0)aller(T0-1)});
+if(PJ&&!calme){const va=x=>{sx=x;sT=performance.now();if(!T0)bat()};SC.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')va(e.clientX)},{passive:true});
+ SC.addEventListener('touchmove',e=>va(e.touches[0].clientX),{passive:true});SC.addEventListener('touchstart',e=>va(e.touches[0].clientX),{passive:true});
+ let g0=null;addEventListener('deviceorientation',e=>{if(e.gamma==null||T0)return;if(g0===null)g0=e.gamma;const d=e.gamma-g0;if(Math.abs(d)>5)va(L/2+Math.max(-1,Math.min(1,d/22))*L*.42)},{passive:true})}
 /* ---- le métier ---- */
 MG.insertAdjacentHTML('beforeend',Object.entries(METIERS).map(([k,n])=>`<button type="button" data-k="${k}" aria-label="${n}" aria-pressed="${k===m}"><img src="../img/${k}.webp?v=2" alt=""><span>${K.noms[k]}</span></button>`).join(''));
 let choisi=plat;const indice=()=>{CUE.innerHTML=`<span>${choisi?K.note():K.demande}</span>`};
