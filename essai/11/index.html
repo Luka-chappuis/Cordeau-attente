@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun.css?v=9">
+<link rel="stylesheet" href="../commun.css?v=10">
 <style>.sem{position:relative;color:var(--marine)}
 .scene{position:relative;height:calc(100vh - var(--ban,0px));height:calc(100svh - var(--ban,0px));min-height:520px;touch-action:pan-y;overflow:hidden;overflow:clip;background:#CFE5F0;--nuit:0;--sol:96px}
 .cadre11{position:absolute;inset:0}
@@ -89,6 +89,10 @@
 @media(min-width:860px) and (max-height:780px){.ouv{padding-top:62px}.ouv .tx{position:relative}.ouv .cue{position:absolute;bottom:9px;left:calc(50% + 246px);white-space:nowrap;margin:0}.m10 button{height:calc(var(--hp)*.72)}.ob .pap{padding:20px 24px;gap:8px;font-size:17px}.pap b.g{font-size:24px}.gr i{height:52px}.code i{height:46px;line-height:43px}.act{min-height:52px}.sonne{width:104px;height:104px}.jr{padding-top:10vh}.maison{width:230px}.fourgon{width:250px}}
 /* animations réduites : la même semaine, posée à plat */
 .plat .scene{position:relative;height:auto;background:none;overflow:visible}.plat .ciel,.plat .astre,.plat .etl,.plat .plan,.plat .terre,.plat .monde,.plat .obs,.plat .lum,.plat .corde11,.plat .ret,.plat .perso{display:none}.plat .cadre11{position:static;height:auto}.plat .jr{position:relative;inset:auto;padding-top:40px;padding-bottom:40px;visibility:visible!important}.plat .ouv{padding-top:84px}.plat .barre{position:static;transform:none;width:auto;padding:0 20px 30px;background:#CFE5F0}.plat .scene{min-height:0}.plat .jr>*{transform:none!important}.plat .m10{position:relative;display:flex;justify-content:center;padding:10px 12px 26px;background:#CFE5F0;transform:none!important}.plat .m10 button{position:static;transform:none!important;height:110px}.plat .m10 [aria-pressed=true] img{opacity:1}.plat .m10 [aria-pressed=true]{background:#fff}
+/* téléphone : pas de bouton, le doigt fait avancer (les boutons restent pour les lecteurs d'écran et le clavier) */
+.glisse{display:none}
+@media(max-width:859px){.sem:not(.plat) .barre:not(:focus-within){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sem:not(.plat) .barre:has(:not(:focus-visible):focus){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.glisse{position:absolute;left:0;right:0;bottom:max(9px,env(safe-area-inset-bottom));z-index:4;display:grid;justify-items:center;gap:0;color:#fff;font-weight:600;font-size:16px;line-height:1.2;pointer-events:none;opacity:.55;transition:opacity .3s}.glisse svg{width:26px;height:17px}.glisse.pret{opacity:1}.glisse.pret svg{animation:monteg 1.3s infinite ease-in-out}@keyframes monteg{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}.plat .glisse,.plat .barre{display:none!important}}
 .tdb{padding-top:64px;display:grid;gap:16px}.ong{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:3px 20px 8px;scrollbar-width:none;scroll-padding:0 60px}.ong::-webkit-scrollbar{display:none}.ong button{flex:none;min-height:46px;padding:0 16px;border:1.5px solid #DCCFB9;background:#fff;border-radius:14px;font-weight:600;display:flex;align-items:center;gap:8px}.ong button[aria-pressed=true]{background:var(--marine);border-color:var(--marine);color:#fff}.dit10{font-size:18px;min-height:27px}
 .nb{background:var(--orange);color:var(--sur-orange);border-radius:10px;min-width:21px;height:21px;padding:0 6px;font:700 15px/21px DM;text-align:center}
 .ec{border-radius:26px;overflow:hidden;background:var(--creme);border:8px solid #14273C;box-shadow:0 18px 44px rgba(26,58,92,.2);display:flex;flex-direction:column}.ec .menu{display:none}.corps{padding:14px 12px 16px;display:grid;gap:12px;align-content:start;min-width:0;min-height:600px}.corps>*{min-width:0}.corps h3{font-size:27px;padding:4px 4px 0}
@@ -122,14 +126,14 @@
 <div id="jrs"></div>
 <fieldset class="m10"><legend>Votre métier</legend></fieldset><img class="perso" alt="">
 <header class="tete11"><span data-logo></span><a class="lien" href="#place">Réserver</a></header>
-<div class="barre"><button type="button" class="ret" aria-label="Revenir au jour précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn av"><span>Commencer lundi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="lu" aria-live="polite"></p></div></div></section>
+<div class="glisse" aria-hidden="true"><svg viewBox="0 0 26 17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l9-9 9 9"/></svg><span>Glissez</span></div><div class="barre"><button type="button" class="ret" aria-label="Revenir au jour précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn av"><span>Commencer lundi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="lu" aria-live="polite"></p></div></div></section>
 <section class="bloc tdb" id="outil"><h2>Ouvrez tout. Ça marche.</h2><div class="ong" role="group" aria-label="Les onglets"></div><p class="dit10 doux" aria-live="polite"></p><div class="ec"><div class="menu"></div><div class="corps"></div><div class="bas"></div></div><p class="doux">Un exemple, sur le modèle de l’espace artisan de Cordeau.</p></section>
 <section class="tout"><div class="bloc"><div style="display:grid;gap:16px"><h2>Un seul prix, tout est allumé.</h2><div class="mot10" aria-live="polite"><b>Coupez-en un, pour voir.</b></div></div><div class="tab10"></div></div></section>
 <section class="bloc deux" id="offre" style="padding-top:56px"><div data-offre></div><div class="cadre" id="place"><div data-resa></div></div></section>
 </main>
 
 
-<script src="../commun.js?v=9"></script>
+<script src="../commun.js?v=10"></script>
 <script>const C={plombier:['Chauffe-eau à remplacer','Il fuit par le bas.','Chauffe-eau 200 L',450,'Pose, 4 h',200,'Salle de bains Ficelle','Fuite d’eau','J’ai de l’eau partout. Vous pouvez venir ?'],
 electricien:['Tableau à changer','Il saute dès qu’on cuisine.','Tableau 3 rangées',620,'Pose et essais, 6 h',330,'Cuisine Ficelle','Plus de courant','Tout a sauté, on est dans le noir. Vous pouvez venir ?'],
 serrurier:['Serrure à remplacer','Elle ferme mal depuis l’hiver.','Serrure 3 points',380,'Pose, 3 h',165,'Portes de cave Ficelle','Porte claquée','Je suis dehors, mes clés sont dedans. Vous pouvez venir ?'],
@@ -182,7 +186,7 @@ const NS='http://www.w3.org/2000/svg',cr=(n,a,p)=>{const e=document.createElemen
 const PIEUX=[0,1,2].map(()=>cr('rect',{width:10,height:20,rx:4,fill:'#1A3A5C'},$('.pieux'))),NOE=[0,1,2].map(()=>cr('circle',{r:11,fill:'#1A3A5C',stroke:'#FBF6ED','stroke-width':3},$('.noeuds')));
 // pas d'urgence pour le paysagiste : son vendredi reste un coucher de soleil
 const soleils=()=>{AST.splice(0,9,...ASX());const p=m==='paysagiste';if(p)AST[5]=L<860?[.84,.55]:[.5,.5];ASC[5]=p?'#FFA463':'#F4F1E4'};
-function mesure(){L=SC.clientWidth;HH=$('.cadre11').clientHeight;sol=-$('.terre').offsetHeight+200;sol=-sol;hp=PE.offsetHeight||150;pw=PE.offsetWidth;tl=[MT.offsetHeight*3.8095,CO1.offsetHeight*5.8333];
+function mesure(){if(SC.clientWidth!==L){SC.style.height='';haut()}L=SC.clientWidth;HH=$('.cadre11').clientHeight;sol=-$('.terre').offsetHeight+200;sol=-sol;hp=PE.offsetHeight||150;pw=PE.offsetWidth;tl=[MT.offsetHeight*3.8095,CO1.offsetHeight*5.8333];
  $$('[data-w]').forEach(e=>{e.style.left=(L*(.5+ +e.dataset.w+(L<860&&e.matches('.fourgon')?-.255:+e.dataset.x)))+'px';e.style.marginLeft=-e.offsetWidth/2+'px'});
  soleils();$$('button',MG).forEach((b,i)=>{b.dataset.cx=L/2+(i-2)*Math.min(L*.193,190)});bw=$('button',MG).offsetWidth;bh=$('button',MG).offsetHeight;$$('.nom11').forEach(ajuste);sale=1;bat()}
 
@@ -215,17 +219,24 @@ function image(t){marche=0;const dt=Math.min(.034,(t-temps)/1000||.016);temps=t;
  // un ressort amène au jour choisi
  const but=T0;bond=Math.max(0,bond-dt*2.6);for(let i=0;i<2;i++){vit+=((but-w)*62-vit*15.4)*dt/2;w+=vit*dt/2}const pose=Math.abs(but-w)<.0012&&Math.abs(vit)<.004;if(pose){w=but;vit=0}
  let joue=0;for(let i=1;i<8;i++){if(i<T0)B7[i]=1;else if(i===T0&&Math.abs(w-i)<.22&&B7[i]<1){B7[i]=Math.min(1,B7[i]+dt*1000/DUREE[i]);joue=1}}
- rendu();sale=0;AV.classList.toggle('pret',pose&&!joue&&T0>0);if(!pose||joue||bond)bat()}
+ rendu();sale=0;AV.classList.toggle('pret',pose&&!joue&&T0>0);GL.classList.toggle('pret',pose&&!joue);if(!pose||joue||bond)bat()}
 const bat=()=>{if(!marche&&!plat){marche=1;requestAnimationFrame(image)}};
+
+// hauteur réellement visible (certains navigateurs mentent sur 100svh)
+const haut=()=>{if(!plat&&innerWidth<860)SC.style.height=Math.min(SC.clientHeight||9999,Math.max(500,innerHeight-($('.essai')?.offsetHeight||0)))+'px';else SC.style.height=''};haut();
+const SUITE='Votre outil est dessous';
 /* ---- un gros bouton par jour ---- */
 const AV=$('.av'),RET=$('.ret'),LX=0;
-const bouton=()=>{const sonne=T0===5&&rep===null&&m!=='paysagiste';$('span',AV).textContent=T0===7?'Réserver ma place':(T0?'Voir ':'Commencer ')+J[T0].toLowerCase();AV.classList.toggle('attend',sonne);RET.hidden=!T0};
+const bouton=()=>{const sonne=T0===5&&rep===null&&m!=='paysagiste';$('span',AV).textContent=T0===7?'Réserver ma place':(T0?'Voir ':'Commencer ')+J[T0].toLowerCase();AV.classList.toggle('attend',sonne);RET.hidden=!T0;dis(T0===7?SUITE:T0<2?'Glissez':'')};
 function aller(i,net){if(plat)return PN[Math.min(7,i)].scrollIntoView();T0=Math.max(0,Math.min(7,i));if(!T0)B7.fill(0);else B7[T0]=net?0:B7[T0];if(net){w=T0;vit=0}AV.classList.remove('pret');bouton();$('.lu').textContent=T0?J[T0-1]+'. '+$('h2',PN[T0]).textContent:'';if(SC.getBoundingClientRect().top<-70)SC.scrollIntoView({behavior:'smooth'});sale=1;bat()}
 async function avance(){navigator.vibrate?.(15);if(!T0){const v=$('#nom11').value.trim();if(v.length>1&&(!E||E.nom!==v))await adopte({nom:v});$('.nomme .choix').innerHTML='';$('#nom11').blur()}if(T0===7)return $('#place').scrollIntoView({behavior:calme?'auto':'smooth'});aller(T0+1)}
 AV.onclick=avance;RET.onclick=()=>aller(T0-1);
-// au doigt : un glissement de côté fait la même chose que le bouton ; au clavier, les flèches
-let dx=null;SC.addEventListener('touchstart',e=>{dx=e.target.closest('input,.choix')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
-SC.addEventListener('touchend',e=>{if(!dx||plat)return;const a=e.changedTouches[0].clientX-dx[0],b=e.changedTouches[0].clientY-dx[1];dx=null;if(Math.abs(a)>50&&Math.abs(a)>Math.abs(b)*1.6)a<0?T0<7&&avance():T0&&aller(T0-1)},{passive:true});
+// au téléphone : un glissement du doigt (vers le haut ou de côté) ou un toucher = un jour ; au dimanche, la page défile normalement
+let dx=null,pris=0;const GL=$('.glisse'),dis=t=>GL.lastElementChild.textContent=t;
+SC.addEventListener('touchstart',e=>{pris=0;dx=e.touches.length>1||e.target.closest('input,.choix')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+SC.addEventListener('touchmove',e=>{if(!dx||plat)return;const a=e.touches[0].clientX-dx[0],b=e.touches[0].clientY-dx[1];if(!pris){const cote=Math.abs(a)>Math.abs(b);if(Math.max(Math.abs(a),Math.abs(b))<4)return;if(cote||scrollY<70&&(b<0?T0<7:T0>0&&scrollY<3))pris=cote?1:2;else return dx=null}if(e.cancelable)e.preventDefault()},{passive:false});
+SC.addEventListener('touchend',e=>{if(!dx||!pris)return;const v=pris===1?e.changedTouches[0].clientX-dx[0]:e.changedTouches[0].clientY-dx[1];dx=null;if(Math.abs(v)<32)return;if(v<0){if(T0<7||pris===1)avance()}else if(T0)aller(T0-1)});
+SC.addEventListener('click',e=>{if(innerWidth>859||plat||!T0||T0===7||AV.classList.contains('attend')||e.target.closest('button,a,input,label,.choix'))return;avance()});
 addEventListener('keydown',e=>{if(plat||e.target.closest('input,.tdb,.tout,.resa')||SC.getBoundingClientRect().bottom<200)return;if(e.key==='ArrowRight'&&T0<7)avance();if(e.key==='ArrowLeft'&&T0)aller(T0-1)});
 /* ---- le métier ---- */
 MG.insertAdjacentHTML('beforeend',Object.entries(METIERS).map(([k,n])=>`<button type="button" data-k="${k}" aria-label="${n}" aria-pressed="${k===m}"><img src="../img/${k}.webp?v=2" alt=""></button>`).join(''));
@@ -309,7 +320,7 @@ function tdb(foc){const c=C[m],L=ON.filter(x=>x[0]!=='sos'||m!=='paysagiste');if
  $$('[data-o]',$('.tdb')).forEach(b=>b.onclick=()=>{tv=b.dataset.o;tdb();const o=$('[aria-pressed=true]',OG);OG.scrollTo({left:o.offsetLeft-OG.clientWidth/2+o.offsetWidth/2,behavior:calme?'auto':'smooth'});const y=$('.tdb').getBoundingClientRect().top;if(b.closest('.bas,.corps')&&y<-60)$('.tdb').scrollIntoView({behavior:calme?'auto':'smooth'})});
  if(foc)($(`[data-a="${foc}"]`,CO)||$('.btn[data-a]',CO))?.focus({preventScroll:true});
  const r=$('#rech');if(r){const q=()=>{X.q=r.value;let n=0;$$('#lc [data-n]').forEach(e=>{e.hidden=!e.dataset.n.includes(nrm(r.value));n+=!e.hidden});$('#rien').hidden=n>0};r.oninput=q;q()}
- if(tv==='fiche')(async()=>{try{COM=COM||await(await fetch('communes.json')).json()}catch{return}const o=COM.find(x=>nrm(x[0])===nrm(E&&E.ville||'Annecy'))||COM.find(x=>x[0]==='Annecy'),e=$('#nbc');if(e)e.textContent=COM.filter(x=>Math.hypot((x[1]-o[1])*111.2,(x[2]-o[2])*111.2*Math.cos(o[1]*Math.PI/180))<=X.ray).length})()}
+ if(tv==='fiche')(async()=>{try{COM=COM||await(await fetch('../10/communes.json')).json()}catch{return}const o=COM.find(x=>nrm(x[0])===nrm(E&&E.ville||'Annecy'))||COM.find(x=>x[0]==='Annecy'),e=$('#nbc');if(e)e.textContent=COM.filter(x=>Math.hypot((x[1]-o[1])*111.2,(x[2]-o[2])*111.2*Math.cos(o[1]*Math.PI/180))<=X.ray).length})()}
 $$('button',MG).forEach(b=>b.addEventListener('click',()=>{neuf();tdb()}));tdb();
 
 /* ---- en route ---- */

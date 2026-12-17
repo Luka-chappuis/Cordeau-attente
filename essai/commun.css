@@ -25,6 +25,7 @@ a{color:var(--marine);text-underline-offset:3px}
 .essai{background:#fff;border-bottom:1px solid var(--trait);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;padding:2px 8px;font-size:15px;color:var(--doux)}
 .essai nav{display:flex}.essai nav a{width:min(38px,8.5vw);height:44px;display:grid;place-items:center;font-weight:600;text-decoration:none}
 .essai nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:6px}
+.duo12 nav{gap:4px}.essai.duo12 nav a{width:auto;padding:0 14px}
 /* offre */
 .offre{background:var(--marine);color:#fff;border-radius:26px;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
 .offre p{color:#D5DFEA;font-size:18px}.offre p.fort{color:#fff;font-weight:600}
